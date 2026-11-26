@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Espaciado y dimensiones de BottomNavigationView flotante uniforme -->
+    <dimen name="bottom_nav_margin_bottom">16dp</dimen>
+    <dimen name="bottom_nav_height">72dp</dimen>
+    <dimen name="design_bottom_navigation_item_min_width">36dp</dimen>
+    <dimen name="design_bottom_navigation_item_max_width">400dp</dimen>
+</resources>

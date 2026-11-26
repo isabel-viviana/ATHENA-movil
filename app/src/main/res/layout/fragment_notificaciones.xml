@@ -47,10 +47,17 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginBottom="8dp"
-            android:text="Hoy"
+            android:text="Notificaciones Recientes"
             android:textColor="@color/athena_text_secondary"
             android:textSize="13sp"
             android:textStyle="bold" />
+
+        <!-- Dynamic Container for Live Notifications -->
+        <LinearLayout
+            android:id="@+id/containerLiveNotifications"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical" />
 
         <!-- Notification 1 -->
         <LinearLayout

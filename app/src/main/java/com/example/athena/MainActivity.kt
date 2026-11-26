@@ -1,7 +1,11 @@
 package com.example.athena
 
 import android.os.Bundle
+import android.view.View
+import android.view.ViewGroup
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
 import androidx.fragment.app.Fragment
 import com.google.android.material.bottomnavigation.BottomNavigationView
 
@@ -13,7 +17,25 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
 
+        val mainRoot = findViewById<View>(R.id.main)
+        val fragmentContainer = findViewById<View>(R.id.fragment_container)
         bottomNavigationView = findViewById(R.id.bottomNavigationView)
+
+        // Respeto riguroso de WindowInsets (Edge-to-Edge de Android 15+)
+        ViewCompat.setOnApplyWindowInsetsListener(mainRoot) { _, insets ->
+            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+
+            // 1. Inset superior: el contenido del fragment comienza limpiamente debajo del status bar
+            fragmentContainer.setPadding(0, systemBars.top, 0, 0)
+
+            // 2. Inset inferior: la cápsula flotante respeta los gestos/botones del sistema
+            val lp = bottomNavigationView.layoutParams as ViewGroup.MarginLayoutParams
+            val baseMargin = resources.getDimensionPixelSize(R.dimen.bottom_nav_margin_bottom)
+            lp.bottomMargin = systemBars.bottom + baseMargin
+            bottomNavigationView.layoutParams = lp
+
+            insets
+        }
 
         // Navegación fluida entre las secciones principales
         bottomNavigationView.setOnItemSelectedListener { item ->

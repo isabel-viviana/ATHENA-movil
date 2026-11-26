@@ -11,48 +11,65 @@ import android.widget.RadioGroup
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import androidx.lifecycle.lifecycleScope
+import com.example.athena.data.api.ApiClient
+import com.example.athena.data.models.FinishExamRequest
+import com.example.athena.data.models.QuestionDto
+import com.example.athena.data.models.SubmitAnswerRequest
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import java.util.Locale
 
 class ExamActivity : AppCompatActivity() {
 
-    private data class Question(
+    private data class QuestionModel(
+        val id: Int,
         val text: String,
-        val options: List<String>,
-        val correctOptionIndex: Int
+        val options: List<OptionModel>
     )
 
-    private val questions = listOf(
-        Question(
+    private data class OptionModel(
+        val id: Int,
+        val text: String
+    )
+
+    private val localQuestions = listOf(
+        QuestionModel(
+            1,
             "1. Si un automóvil viaja a una velocidad constante de 60 km/h, ¿qué distancia recorre en 2 horas y media?",
-            listOf("A) 120 km", "B) 150 km", "C) 180 km", "D) 200 km"),
-            1
+            listOf(OptionModel(1, "A) 120 km"), OptionModel(2, "B) 150 km"), OptionModel(3, "C) 180 km"), OptionModel(4, "D) 200 km"))
         ),
-        Question(
+        QuestionModel(
+            2,
             "2. ¿Cuál es el órgano principal responsable del intercambio gaseoso (hematosis) en el sistema respiratorio humano?",
-            listOf("A) Tráquea", "B) Bronquios", "C) Alvéolos pulmonares", "D) Diafragma"),
-            2
+            listOf(OptionModel(5, "A) Tráquea"), OptionModel(6, "B) Bronquios"), OptionModel(7, "C) Alvéolos pulmonares"), OptionModel(8, "D) Diafragma"))
         ),
-        Question(
+        QuestionModel(
+            3,
             "3. En un texto argumentativo, ¿cuál es la función principal de la tesis?",
             listOf(
-                "A) Presentar un resumen de la obra.",
-                "B) Exponer la postura o idea principal que se defiende.",
-                "C) Narrar los acontecimientos secundarios.",
-                "D) Incluir las referencias bibliográficas."
-            ),
-            1
+                OptionModel(9, "A) Presentar un resumen de la obra."),
+                OptionModel(10, "B) Exponer la postura o idea principal que se defiende."),
+                OptionModel(11, "C) Narrar los acontecimientos secundarios."),
+                OptionModel(12, "D) Incluir las referencias bibliográficas.")
+            )
         ),
-        Question(
+        QuestionModel(
+            4,
             "4. ¿Cuál de los siguientes eventos históricos marcó el inicio de la Edad Contemporánea?",
-            listOf("A) La caída del Imperio Romano de Oriente", "B) La Revolución Francesa", "C) El descubrimiento de América", "D) La invención de la imprenta"),
-            1
+            listOf(OptionModel(13, "A) La caída del Imperio Romano de Oriente"), OptionModel(14, "B) La Revolución Francesa"), OptionModel(15, "C) El descubrimiento de América"), OptionModel(16, "D) La invención de la imprenta"))
         ),
-        Question(
+        QuestionModel(
+            5,
             "5. Choose the correct option to complete the sentence: 'If I ___ more time, I would study another language.'",
-            listOf("A) have", "B) had", "C) will have", "D) would have"),
-            1
+            listOf(OptionModel(17, "A) have"), OptionModel(18, "B) had"), OptionModel(19, "C) will have"), OptionModel(20, "D) would have"))
         )
     )
+
+    private var questions: List<QuestionModel> = localQuestions
+    private var examAttemptId: Int = -1
+    private var startTimeMillis: Long = System.currentTimeMillis()
 
     private var currentQuestionIndex = 0
     private val selectedAnswers = HashMap<Int, Int>() // questionIndex -> optionIndex
@@ -77,6 +94,8 @@ class ExamActivity : AppCompatActivity() {
         setContentView(R.layout.activity_exam)
 
         val examTitle = intent.getStringExtra("EXAM_TITLE") ?: "Simulacro Oficial Saber 11"
+        examAttemptId = intent.getIntExtra("EXAM_ATTEMPT_ID", -1)
+        startTimeMillis = System.currentTimeMillis()
 
         tvExamTitle = findViewById(R.id.tvExamTitle)
         tvTimer = findViewById(R.id.tvTimer)
@@ -95,7 +114,11 @@ class ExamActivity : AppCompatActivity() {
 
         startTimer(4 * 3600 * 1000L + 30 * 60 * 1000L) // 4 hours 30 minutes
 
-        displayQuestion(currentQuestionIndex)
+        if (examAttemptId != -1) {
+            loadExamQuestionsFromBackend(examAttemptId)
+        } else {
+            displayQuestion(currentQuestionIndex)
+        }
 
         btnPrev.setOnClickListener {
             saveCurrentAnswer()
@@ -111,8 +134,43 @@ class ExamActivity : AppCompatActivity() {
                 currentQuestionIndex++
                 displayQuestion(currentQuestionIndex)
             } else {
-                // Last question -> Finish exam
                 finishExam()
+            }
+        }
+    }
+
+    private fun loadExamQuestionsFromBackend(attemptId: Int) {
+        tvQuestionText.text = "Cargando reactivos oficiales de ATHENA..."
+        lifecycleScope.launch(Dispatchers.IO) {
+            try {
+                val api = ApiClient.getApiService(this@ExamActivity)
+                val response = api.getExamQuestions(attemptId)
+
+                withContext(Dispatchers.Main) {
+                    if (response.isSuccessful && response.body()?.data?.questions != null) {
+                        val backendQuestions = response.body()!!.data!!.questions!!
+                        if (backendQuestions.isNotEmpty()) {
+                            questions = backendQuestions.mapIndexed { idx, q ->
+                                val stimulusText = q.stimulus?.content_text?.let { "\n\n[Contexto]:\n$it\n\n" } ?: ""
+                                val statementText = "${idx + 1}. [${q.subject?.name ?: "ICFES"}] ${q.statement}$stimulusText"
+                                val optionsList = q.options?.map { opt ->
+                                    OptionModel(opt.id, "${opt.option_letter}) ${opt.option_text}")
+                                } ?: emptyList()
+                                QuestionModel(q.id, statementText, optionsList)
+                            }
+                        }
+                    }
+                    displayQuestion(currentQuestionIndex)
+                }
+            } catch (e: Exception) {
+                withContext(Dispatchers.Main) {
+                    Toast.makeText(
+                        this@ExamActivity,
+                        "Cargando banco local: ${e.localizedMessage}",
+                        Toast.LENGTH_SHORT
+                    ).show()
+                    displayQuestion(currentQuestionIndex)
+                }
             }
         }
     }
@@ -135,20 +193,25 @@ class ExamActivity : AppCompatActivity() {
     }
 
     private fun displayQuestion(index: Int) {
+        if (index !in questions.indices) return
         val q = questions[index]
         tvQuestionText.text = q.text
         tvQuestionCounter.text = "Pregunta ${index + 1} de ${questions.size}"
+        progressBarExam.max = questions.size
         progressBarExam.progress = index + 1
 
         val radioButtons = listOf(rbOptionA, rbOptionB, rbOptionC, rbOptionD)
         radioGroupOptions.clearCheck()
 
-        for (i in q.options.indices) {
-            radioButtons[i].text = q.options[i]
-            radioButtons[i].visibility = View.VISIBLE
+        for (i in radioButtons.indices) {
+            if (i < q.options.size) {
+                radioButtons[i].text = q.options[i].text
+                radioButtons[i].visibility = View.VISIBLE
+            } else {
+                radioButtons[i].visibility = View.GONE
+            }
         }
 
-        // Restore previously selected answer if any
         if (selectedAnswers.containsKey(index)) {
             val savedOption = selectedAnswers[index]!!
             if (savedOption in radioButtons.indices) {
@@ -165,10 +228,30 @@ class ExamActivity : AppCompatActivity() {
     }
 
     private fun saveCurrentAnswer() {
+        if (currentQuestionIndex !in questions.indices) return
+        val currentQ = questions[currentQuestionIndex]
         val radioButtons = listOf(rbOptionA, rbOptionB, rbOptionC, rbOptionD)
         for (i in radioButtons.indices) {
             if (radioButtons[i].isChecked) {
                 selectedAnswers[currentQuestionIndex] = i
+                val selectedOption = currentQ.options.getOrNull(i)
+                if (examAttemptId != -1 && selectedOption != null) {
+                    val qId = currentQ.id
+                    val optId = selectedOption.id
+                    lifecycleScope.launch(Dispatchers.IO) {
+                        try {
+                            ApiClient.getApiService(this@ExamActivity).submitAnswer(
+                                examAttemptId,
+                                SubmitAnswerRequest(
+                                    question_id = qId,
+                                    selected_option_id = optId,
+                                    time_spent_seconds = 10
+                                )
+                            )
+                        } catch (_: Exception) {
+                        }
+                    }
+                }
                 break
             }
         }
@@ -176,15 +259,41 @@ class ExamActivity : AppCompatActivity() {
 
     private fun finishExam() {
         countDownTimer?.cancel()
-        Toast.makeText(this, "Prueba finalizada con éxito. ${selectedAnswers.size}/${questions.size} respondidas.", Toast.LENGTH_LONG).show()
         val isPractice = intent.getBooleanExtra("IS_PRACTICE", false)
         val examTitle = intent.getStringExtra("EXAM_TITLE") ?: "Simulacro Oficial Saber 11"
-        val intent = Intent(this, ExamResultActivity::class.java).apply {
-            putExtra("IS_PRACTICE", isPractice)
-            putExtra("EXAM_TITLE", examTitle)
+        val elapsedSeconds = ((System.currentTimeMillis() - startTimeMillis) / 1000).toInt()
+
+        btnNext.isEnabled = false
+        btnNext.text = getString(R.string.loading_message)
+
+        if (examAttemptId != -1) {
+            lifecycleScope.launch(Dispatchers.IO) {
+                try {
+                    ApiClient.getApiService(this@ExamActivity).finishExam(
+                        examAttemptId,
+                        FinishExamRequest(duration_seconds = elapsedSeconds)
+                    )
+                } catch (_: Exception) {
+                }
+
+                withContext(Dispatchers.Main) {
+                    val intent = Intent(this@ExamActivity, ExamResultActivity::class.java).apply {
+                        putExtra("IS_PRACTICE", isPractice)
+                        putExtra("EXAM_TITLE", examTitle)
+                        putExtra("EXAM_ATTEMPT_ID", examAttemptId)
+                    }
+                    startActivity(intent)
+                    finish()
+                }
+            }
+        } else {
+            val intent = Intent(this, ExamResultActivity::class.java).apply {
+                putExtra("IS_PRACTICE", isPractice)
+                putExtra("EXAM_TITLE", examTitle)
+            }
+            startActivity(intent)
+            finish()
         }
-        startActivity(intent)
-        finish()
     }
 
     override fun onDestroy() {

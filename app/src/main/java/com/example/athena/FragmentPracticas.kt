@@ -17,19 +17,20 @@ class FragmentPracticas : Fragment() {
     ): View? {
         val view = inflater.inflate(R.layout.fragment_practicas, container, false)
 
-        setupPracticeButton(view, R.id.btnMatematicas, "Matemáticas")
-        setupPracticeButton(view, R.id.btnCiencias, "Ciencias Naturales")
-        setupPracticeButton(view, R.id.btnLectura, "Lectura Crítica")
-        setupPracticeButton(view, R.id.btnSociales, "Sociales y Ciudadanas")
-        setupPracticeButton(view, R.id.btnIngles, "Inglés")
+        setupPracticeButton(view, R.id.btnMatematicas, "Matemáticas", 1)
+        setupPracticeButton(view, R.id.btnCiencias, "Ciencias Naturales", 2)
+        setupPracticeButton(view, R.id.btnLectura, "Lectura Crítica", 3)
+        setupPracticeButton(view, R.id.btnSociales, "Sociales y Ciudadanas", 4)
+        setupPracticeButton(view, R.id.btnIngles, "Inglés", 5)
 
         return view
     }
 
-    private fun setupPracticeButton(rootView: View, buttonId: Int, areaName: String) {
+    private fun setupPracticeButton(rootView: View, buttonId: Int, areaName: String, subjectId: Int) {
         rootView.findViewById<Button>(buttonId)?.setOnClickListener {
             val intent = Intent(requireContext(), PracticeConfigActivity::class.java).apply {
                 putExtra("AREA_NAME", areaName)
+                putExtra("SUBJECT_ID", subjectId)
             }
             startActivity(intent)
         }

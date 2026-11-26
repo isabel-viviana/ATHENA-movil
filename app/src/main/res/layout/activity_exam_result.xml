@@ -47,6 +47,7 @@
             android:padding="14dp">
 
             <TextView
+                android:id="@+id/tvScorePercentage"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="75%"
@@ -55,6 +56,7 @@
                 android:textStyle="bold" />
 
             <ProgressBar
+                android:id="@+id/pbScorePercentage"
                 style="?android:attr/progressBarStyleHorizontal"
                 android:layout_width="160dp"
                 android:layout_height="6dp"
@@ -99,6 +101,7 @@
                     android:textSize="11sp" />
 
                 <TextView
+                    android:id="@+id/tvCorrectCount"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
@@ -126,6 +129,7 @@
                     android:textSize="11sp" />
 
                 <TextView
+                    android:id="@+id/tvIncorrectCount"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
@@ -160,6 +164,7 @@
                     android:textSize="11sp" />
 
                 <TextView
+                    android:id="@+id/tvOmittedCount"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
@@ -187,6 +192,7 @@
                     android:textSize="11sp" />
 
                 <TextView
+                    android:id="@+id/tvAccuracyPercentage"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"

@@ -40,12 +40,13 @@
             android:padding="16dp">
 
             <TextView
+                android:id="@+id/tvUserRankPosition"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:background="@drawable/bg_badge_accent"
                 android:paddingHorizontal="12dp"
                 android:paddingVertical="8dp"
-                android:text="#12"
+                android:text="#--"
                 android:textColor="#60A5FA"
                 android:textSize="16sp"
                 android:textStyle="bold" />
@@ -58,6 +59,7 @@
                 android:orientation="vertical">
 
                 <TextView
+                    android:id="@+id/tvUserRankName"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Tus Puntos Semanales"
@@ -66,10 +68,11 @@
                     android:textStyle="bold" />
 
                 <TextView
+                    android:id="@+id/tvUserRankPoints"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
-                    android:text="1,250 Pts (Subiste 3 puestos)"
+                    android:text="Cargando puntaje real..."
                     android:textColor="#34D399"
                     android:textSize="13sp" />
             </LinearLayout>
@@ -84,6 +87,13 @@
             android:textColor="#FFFFFF"
             android:textSize="18sp"
             android:textStyle="bold" />
+
+        <!-- Dynamic Container for Live Leaderboard -->
+        <LinearLayout
+            android:id="@+id/containerLiveRanking"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical" />
 
         <!-- Puesto 1 -->
         <LinearLayout

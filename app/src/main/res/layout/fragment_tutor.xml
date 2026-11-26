@@ -71,10 +71,13 @@
             android:textStyle="bold" />
 
         <LinearLayout
+            android:id="@+id/cardAlgebra"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="12dp"
             android:background="@drawable/bg_card_dark"
+            android:clickable="true"
+            android:focusable="true"
             android:orientation="vertical"
             android:padding="16dp">
 
@@ -96,10 +99,13 @@
         </LinearLayout>
 
         <LinearLayout
+            android:id="@+id/cardQuimica"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="12dp"
             android:background="@drawable/bg_card_dark"
+            android:clickable="true"
+            android:focusable="true"
             android:orientation="vertical"
             android:padding="16dp">
 
@@ -121,10 +127,13 @@
         </LinearLayout>
 
         <LinearLayout
+            android:id="@+id/cardLectura"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="12dp"
             android:background="@drawable/bg_card_dark"
+            android:clickable="true"
+            android:focusable="true"
             android:orientation="vertical"
             android:padding="16dp">
 
@@ -145,6 +154,35 @@
                 android:textSize="13sp" />
         </LinearLayout>
 
+        <!-- Tarjeta de respuesta de ATHENA IA -->
+        <LinearLayout
+            android:id="@+id/layoutTutorResponse"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            android:background="@drawable/bg_card_dark"
+            android:orientation="vertical"
+            android:padding="16dp"
+            android:visibility="gone">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="🦊 ATHENA IA responde:"
+                android:textColor="#F59E0B"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvTutorResponseText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:lineSpacingExtra="4dp"
+                android:textColor="#E2E8F0"
+                android:textSize="14sp" />
+        </LinearLayout>
+
         <!-- Caja de entrada rápida de consulta -->
         <LinearLayout
             android:layout_width="match_parent"
@@ -154,20 +192,27 @@
             android:background="@drawable/bg_card_dark"
             android:gravity="center_vertical"
             android:orientation="horizontal"
-            android:padding="12dp">
+            android:padding="8dp">
 
-            <TextView
+            <EditText
+                android:id="@+id/etTutorQuery"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:text="Escribe tu consulta aquí..."
-                android:textColor="#64748B"
-                android:textSize="14sp" />
+                android:background="@null"
+                android:hint="Escribe tu consulta aquí..."
+                android:textColor="#FFFFFF"
+                android:textColorHint="#64748B"
+                android:textSize="14sp"
+                android:paddingHorizontal="8dp" />
 
             <TextView
+                android:id="@+id/btnSendTutorQuery"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:background="@drawable/bg_accent_button"
+                android:clickable="true"
+                android:focusable="true"
                 android:paddingHorizontal="16dp"
                 android:paddingVertical="10dp"
                 android:text="Preguntar"
