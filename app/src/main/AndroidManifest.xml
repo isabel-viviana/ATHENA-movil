@@ -59,6 +59,10 @@
             android:exported="false" />
 
         <activity
+            android:name=".ExamReviewActivity"
+            android:exported="false" />
+
+        <activity
             android:name=".MockConfigActivity"
             android:exported="false" />
     </application>

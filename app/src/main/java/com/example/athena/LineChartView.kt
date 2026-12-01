@@ -14,7 +14,7 @@ class LineChartView @JvmOverloads constructor(
     defStyleAttr: Int = 0
 ) : View(context, attrs, defStyleAttr) {
 
-    private var dataPoints: List<Float> = listOf(20f, 45f, 30f, 65f, 50f, 85f, 70f)
+    private var dataPoints: List<Float> = emptyList()
     
     private val paintLine = Paint().apply {
         color = ContextCompat.getColor(context, android.R.color.holo_blue_dark)

@@ -4,9 +4,13 @@ import com.example.athena.data.models.*
 import retrofit2.Response
 import retrofit2.http.*
 
+/**
+ * Interfaz Retrofit para Laravel Core (http://10.0.2.2:8000/api/).
+ * Contratos verificados contra Repository-ATHENA-Laravel/routes/{auth.php, ai.php, api.php}.
+ */
 interface AthenaApiService {
 
-    // Auth
+    // Autenticación Sanctum (AuthController.php)
     @POST("auth/login")
     suspend fun login(@Body request: LoginRequest): Response<AuthResponse>
 
@@ -19,58 +23,27 @@ interface AthenaApiService {
     @POST("auth/logout")
     suspend fun logout(): Response<GenericResponse>
 
-    // Subjects & Topics
-    @GET("subjects")
-    suspend fun getSubjects(): Response<SubjectsResponse>
+    @POST("auth/forgot-password")
+    suspend fun forgotPassword(@Body request: ForgotPasswordRequest): Response<GenericResponse>
 
-    // Exams & Practices
-    @POST("exams/configure")
-    suspend fun configureExam(@Body request: StartExamRequest): Response<StartExamResponse>
+    @POST("auth/reset-password")
+    suspend fun resetPassword(@Body request: ResetPasswordRequest): Response<GenericResponse>
 
-    @GET("exams/{id}/questions")
-    suspend fun getExamQuestions(@Path("id") examId: Int): Response<ExamQuestionsResponse>
+    @POST("auth/change-password")
+    suspend fun changePassword(@Body request: ChangePasswordRequest): Response<GenericResponse>
 
-    @POST("exams/{id}/answer")
-    suspend fun submitAnswer(
-        @Path("id") examId: Int,
-        @Body request: SubmitAnswerRequest
-    ): Response<SubmitAnswerResponse>
-
-    @POST("exams/{id}/finish")
-    suspend fun finishExam(
-        @Path("id") examId: Int,
-        @Body request: FinishExamRequest
-    ): Response<FinishExamResponse>
-
-    @GET("exams/{id}/results")
-    suspend fun getExamResults(@Path("id") examId: Int): Response<ExamResultsResponse>
-
-    // Progress & History
-    @GET("progress")
-    suspend fun getDashboard(): Response<DashboardResponse>
-
-    @GET("progress/history")
-    suspend fun getHistory(): Response<HistoryResponse>
-
-    // AI Tutor
+    // Tutor IA con persistencia en MongoDB (AIController.php)
     @POST("ai/message")
     suspend fun sendAiMessage(@Body request: AiMessageRequest): Response<AiMessageResponse>
 
-    // Profile
-    @GET("profile")
-    suspend fun getProfile(): Response<ProfileResponse>
+    @GET("ai/conversations")
+    suspend fun getAiConversations(): Response<ApiResponse<List<AiConversationDto>>>
 
-    @PUT("profile")
-    suspend fun updateProfile(@Body request: UpdateProfileRequest): Response<ProfileResponse>
+    @GET("ai/history")
+    suspend fun getAiHistory(): Response<ApiResponse<List<AiConversationDto>>>
 
-    // Notifications
-    @GET("notifications")
-    suspend fun getNotifications(): Response<NotificationsResponse>
-
-    @PATCH("notifications/{id}/read")
-    suspend fun markNotificationAsRead(@Path("id") id: Int): Response<GenericResponse>
-
-    // Ranking
-    @GET("ranking")
-    suspend fun getRanking(): Response<RankingResponse>
+    @GET("ai/conversations/{id}")
+    suspend fun getAiConversationDetail(
+        @Path("id") conversationId: String
+    ): Response<ApiResponse<AiConversationDetailDto>>
 }

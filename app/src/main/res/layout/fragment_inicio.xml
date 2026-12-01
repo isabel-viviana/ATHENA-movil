@@ -1,18 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="#0A0F1D"
+    android:clipToPadding="false"
     android:fillViewport="true"
-    android:padding="16dp">
+    android:paddingHorizontal="16dp"
+    android:paddingTop="16dp"
+    android:paddingBottom="100dp">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical">
 
-        <!-- Banner de Bienvenida -->
+        <!-- Banner de Bienvenida y Último Simulacro Real -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -30,15 +32,16 @@
                 android:textStyle="bold" />
 
             <TextView
+                android:id="@+id/tvHomeSubtitle"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
-                android:text="Prepara tu examen hoy con el Tutor IA de ATHENA"
+                android:text="Sincronizando tu progreso académico real..."
                 android:textColor="#94A3B8"
-                android:textSize="14sp" />
+                android:textSize="13sp" />
 
-            <!-- Progreso rápido -->
             <LinearLayout
+                android:id="@+id/cardLastExamHome"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
@@ -54,6 +57,7 @@
                     android:orientation="vertical">
 
                     <TextView
+                        android:id="@+id/tvLastExamLabel"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="Último Simulacro"
@@ -62,25 +66,27 @@
                         android:textStyle="bold" />
 
                     <TextView
+                        android:id="@+id/tvLastExamName"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Razonamiento Matemático"
+                        android:text="Sin simulacros completados aún"
                         android:textColor="#FFFFFF"
                         android:textSize="14sp"
                         android:textStyle="bold" />
                 </LinearLayout>
 
                 <TextView
+                    android:id="@+id/tvLastExamScore"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="65%"
+                    android:text="--"
                     android:textColor="#60A5FA"
                     android:textSize="18sp"
                     android:textStyle="bold" />
             </LinearLayout>
         </LinearLayout>
 
-        <!-- Sección Estadísticas -->
+        <!-- Sección Estadísticas Reales (0 valores fijos) -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -96,15 +102,14 @@
             android:layout_height="wrap_content"
             android:orientation="horizontal">
 
-            <!-- Tarjeta 1 -->
             <LinearLayout
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginEnd="8dp"
+                android:layout_marginEnd="6dp"
                 android:layout_weight="1"
                 android:background="@drawable/bg_card_dark"
                 android:orientation="vertical"
-                android:padding="16dp">
+                android:padding="14dp">
 
                 <TextView
                     android:layout_width="wrap_content"
@@ -114,25 +119,24 @@
                     android:textSize="12sp" />
 
                 <TextView
+                    android:id="@+id/tvHomeStreak"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="6dp"
-                    android:text="5 Días"
+                    android:text="0 Días"
                     android:textColor="#FFFFFF"
-                    android:textSize="20sp"
+                    android:textSize="18sp"
                     android:textStyle="bold" />
             </LinearLayout>
 
-            <!-- Tarjeta 2 -->
             <LinearLayout
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="4dp"
-                android:layout_marginEnd="4dp"
+                android:layout_marginHorizontal="4dp"
                 android:layout_weight="1"
                 android:background="@drawable/bg_card_dark"
                 android:orientation="vertical"
-                android:padding="16dp">
+                android:padding="14dp">
 
                 <TextView
                     android:layout_width="wrap_content"
@@ -142,41 +146,70 @@
                     android:textSize="12sp" />
 
                 <TextView
+                    android:id="@+id/tvHomeAccuracy"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="6dp"
-                    android:text="82%"
+                    android:text="0%"
                     android:textColor="#34D399"
-                    android:textSize="20sp"
+                    android:textSize="18sp"
                     android:textStyle="bold" />
             </LinearLayout>
 
-            <!-- Tarjeta 3 -->
             <LinearLayout
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
+                android:layout_marginStart="6dp"
                 android:layout_weight="1"
                 android:background="@drawable/bg_card_dark"
                 android:orientation="vertical"
-                android:padding="16dp">
+                android:padding="14dp">
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="⭐ Puntos"
+                    android:text="✅ Respondidas"
                     android:textColor="#94A3B8"
                     android:textSize="12sp" />
 
                 <TextView
+                    android:id="@+id/tvHomeAnswered"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="6dp"
-                    android:text="1,250"
+                    android:text="0"
                     android:textColor="#FBBF24"
-                    android:textSize="20sp"
+                    android:textSize="18sp"
                     android:textStyle="bold" />
             </LinearLayout>
+        </LinearLayout>
+
+        <!-- Recomendación Pedagógica Real -->
+        <LinearLayout
+            android:id="@+id/cardHomeAdvice"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:background="#121D38"
+            android:orientation="vertical"
+            android:padding="14dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="💡 Diagnóstico Académico ATHENA"
+                android:textColor="#60A5FA"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvHomeAdviceText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="Consultando tus métricas personalizadas..."
+                android:textColor="#CBD5E1"
+                android:textSize="12sp" />
         </LinearLayout>
 
         <!-- Accesos Rápidos -->
@@ -209,7 +242,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Nuevo Simulacro Completo"
+                    android:text="Presentar Simulacro Oficial"
                     android:textColor="#FFFFFF"
                     android:textSize="16sp"
                     android:textStyle="bold" />
@@ -218,7 +251,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
-                    android:text="100 preguntas con cronómetro de examen"
+                    android:text="Sesiones Saber 11 con cronómetro reglamentario"
                     android:textColor="#94A3B8"
                     android:textSize="13sp" />
             </LinearLayout>
@@ -229,8 +262,53 @@
                 android:background="@drawable/bg_accent_button"
                 android:paddingHorizontal="16dp"
                 android:paddingVertical="8dp"
-                android:text="Iniciar"
+                android:text="Abrir"
                 android:textColor="#FFFFFF"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/btn_ir_practicas"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            android:background="@drawable/bg_card_dark"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:padding="16dp">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Prácticas por Competencia 📚"
+                    android:textColor="#FFFFFF"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="Retroalimentación inmediata sin repetir preguntas"
+                    android:textColor="#94A3B8"
+                    android:textSize="13sp" />
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_badge_accent"
+                android:paddingHorizontal="16dp"
+                android:paddingVertical="8dp"
+                android:text="Practicar"
+                android:textColor="#34D399"
                 android:textSize="14sp"
                 android:textStyle="bold" />
         </LinearLayout>
@@ -263,7 +341,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
-                    android:text="Resuelve tus dudas en tiempo real"
+                    android:text="Explicaciones paso a paso personalizadas"
                     android:textColor="#94A3B8"
                     android:textSize="13sp" />
             </LinearLayout>

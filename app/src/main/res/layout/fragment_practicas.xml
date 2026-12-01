@@ -3,15 +3,17 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/athena_background"
+    android:clipToPadding="false"
     android:fillViewport="true"
-    android:padding="16dp">
+    android:paddingHorizontal="16dp"
+    android:paddingTop="16dp"
+    android:paddingBottom="100dp">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical">
 
-        <!-- Header -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -25,71 +27,48 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
             android:layout_marginBottom="12dp"
-            android:text="Entrena de forma focalizada en cada una de las 5 competencias oficiales del examen Saber 11."
+            android:text="Entrena en las 5 áreas oficiales del examen ICFES Saber 11 con reactivos verificados."
             android:textColor="@color/athena_text_secondary"
             android:textSize="13sp" />
 
-        <!-- Session Goal Card -->
+        <!-- Resumen real de avance en prácticas -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="12dp"
-            android:background="@drawable/bg_card_dark"
-            android:orientation="vertical"
-            android:padding="12dp">
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="6dp"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="🎯 Objetivo de Sesión: 25 Preguntas"
-                    android:textColor="@color/athena_text_primary"
-                    android:textSize="14sp"
-                    android:textStyle="bold" />
-            </LinearLayout>
-
-            <ProgressBar
-                style="?android:attr/progressBarStyleHorizontal"
-                android:layout_width="match_parent"
-                android:layout_height="6dp"
-                android:max="100"
-                android:progress="75"
-                android:progressTint="@color/athena_accent" />
-        </LinearLayout>
-
-        <!-- Information Banner -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="16dp"
+            android:layout_marginBottom="14dp"
             android:background="@drawable/bg_card_dark"
             android:orientation="vertical"
             android:padding="14dp">
 
             <TextView
+                android:id="@+id/tvPracticeGlobalSummary"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="4dp"
-                android:text="💡 Entrenamiento Focalizado por Área"
-                android:textColor="@color/athena_accent"
-                android:textSize="13sp"
+                android:text="Consultando banco oficial de preguntas..."
+                android:textColor="@color/athena_text_primary"
+                android:textSize="14sp"
                 android:textStyle="bold" />
 
             <TextView
+                android:id="@+id/tvPracticeGlobalSub"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Selecciona un área para comenzar una práctica intensiva de 25 preguntas. Las preguntas proceden directamente del banco académico verificado de ATHENA."
+                android:layout_marginTop="4dp"
+                android:text="Sincronizando conteos y progreso por competencia"
                 android:textColor="@color/athena_text_secondary"
                 android:textSize="12sp" />
+
+            <ProgressBar
+                android:id="@+id/pbPracticeLoading"
+                style="?android:attr/progressBarStyleHorizontal"
+                android:layout_width="match_parent"
+                android:layout_height="6dp"
+                android:layout_marginTop="8dp"
+                android:indeterminate="true"
+                android:progressTint="@color/athena_accent" />
         </LinearLayout>
 
-        <!-- Card 1: Matemáticas -->
+        <!-- Área 1 (ID oficial = 1): Lectura Crítica -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -105,19 +84,32 @@
                 android:orientation="horizontal">
 
                 <TextView
-                    android:layout_width="wrap_content"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:text="📐 Matemáticas"
+                    android:layout_weight="1"
+                    android:text="📚 Lectura Crítica"
                     android:textColor="@color/athena_text_primary"
                     android:textSize="16sp"
                     android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvBadgeLectura"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_badge_accent"
+                    android:paddingHorizontal="8dp"
+                    android:paddingVertical="3dp"
+                    android:text="Cargando..."
+                    android:textColor="#60A5FA"
+                    android:textSize="11sp"
+                    android:textStyle="bold" />
             </LinearLayout>
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="6dp"
-                android:text="Razonamiento cuantitativo, álgebra, cálculo y geometría."
+                android:text="Textos literarios, argumentativos, caricaturas e infografías."
                 android:textColor="@color/athena_text_secondary"
                 android:textSize="13sp" />
 
@@ -129,193 +121,46 @@
                 android:orientation="horizontal">
 
                 <TextView
-                    android:layout_width="wrap_content"
+                    android:id="@+id/tvAnsweredLectura"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:text="Dominio Estimado"
+                    android:layout_weight="1"
+                    android:text="Sin respuestas registradas"
                     android:textColor="@color/athena_text_secondary"
                     android:textSize="12sp" />
 
-                <View
-                    android:layout_width="0dp"
-                    android:layout_height="0dp"
-                    android:layout_weight="1" />
-
                 <TextView
+                    android:id="@+id/tvAccuracyLectura"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="65%"
+                    android:text="0%"
                     android:textColor="@color/athena_text_primary"
                     android:textSize="12sp"
                     android:textStyle="bold" />
             </LinearLayout>
 
             <ProgressBar
+                android:id="@+id/pbLectura"
                 style="?android:attr/progressBarStyleHorizontal"
                 android:layout_width="match_parent"
                 android:layout_height="6dp"
                 android:layout_marginTop="6dp"
                 android:layout_marginBottom="12dp"
                 android:max="100"
-                android:progress="65"
-                android:progressTint="@color/athena_accent" />
-
-            <Button
-                android:id="@+id/btnMatematicas"
-                android:layout_width="match_parent"
-                android:layout_height="40dp"
-                android:backgroundTint="@color/athena_primary"
-                android:text="Configurar Práctica ►"
-                android:textColor="@color/athena_text_primary"
-                android:textSize="13sp" />
-        </LinearLayout>
-
-        <!-- Card 2: Ciencias Naturales -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="12dp"
-            android:background="@drawable/bg_card_dark"
-            android:orientation="vertical"
-            android:padding="16dp">
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="🧪 Ciencias Naturales"
-                android:textColor="@color/athena_text_primary"
-                android:textSize="16sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
-                android:text="Biología, física, química y componente CTS."
-                android:textColor="@color/athena_text_secondary"
-                android:textSize="13sp" />
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Dominio Estimado"
-                    android:textColor="@color/athena_text_secondary"
-                    android:textSize="12sp" />
-
-                <View
-                    android:layout_width="0dp"
-                    android:layout_height="0dp"
-                    android:layout_weight="1" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="55%"
-                    android:textColor="@color/athena_text_primary"
-                    android:textSize="12sp"
-                    android:textStyle="bold" />
-            </LinearLayout>
-
-            <ProgressBar
-                style="?android:attr/progressBarStyleHorizontal"
-                android:layout_width="match_parent"
-                android:layout_height="6dp"
-                android:layout_marginTop="6dp"
-                android:layout_marginBottom="12dp"
-                android:max="100"
-                android:progress="55"
-                android:progressTint="@color/athena_accent" />
-
-            <Button
-                android:id="@+id/btnCiencias"
-                android:layout_width="match_parent"
-                android:layout_height="40dp"
-                android:backgroundTint="@color/athena_primary"
-                android:text="Configurar Práctica ►"
-                android:textColor="@color/athena_text_primary"
-                android:textSize="13sp" />
-        </LinearLayout>
-
-        <!-- Card 3: Lectura Crítica -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="12dp"
-            android:background="@drawable/bg_card_dark"
-            android:orientation="vertical"
-            android:padding="16dp">
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="📚 Lectura Crítica"
-                android:textColor="@color/athena_text_primary"
-                android:textSize="16sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
-                android:text="Textos literarios, argumentativos y textos discontinuos."
-                android:textColor="@color/athena_text_secondary"
-                android:textSize="13sp" />
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Dominio Estimado"
-                    android:textColor="@color/athena_text_secondary"
-                    android:textSize="12sp" />
-
-                <View
-                    android:layout_width="0dp"
-                    android:layout_height="0dp"
-                    android:layout_weight="1" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="40%"
-                    android:textColor="@color/athena_text_primary"
-                    android:textSize="12sp"
-                    android:textStyle="bold" />
-            </LinearLayout>
-
-            <ProgressBar
-                style="?android:attr/progressBarStyleHorizontal"
-                android:layout_width="match_parent"
-                android:layout_height="6dp"
-                android:layout_marginTop="6dp"
-                android:layout_marginBottom="12dp"
-                android:max="100"
-                android:progress="40"
+                android:progress="0"
                 android:progressTint="@color/athena_accent" />
 
             <Button
                 android:id="@+id/btnLectura"
                 android:layout_width="match_parent"
-                android:layout_height="40dp"
+                android:layout_height="42dp"
                 android:backgroundTint="@color/athena_primary"
                 android:text="Configurar Práctica ►"
                 android:textColor="@color/athena_text_primary"
                 android:textSize="13sp" />
         </LinearLayout>
 
-        <!-- Card 4: Sociales y Ciudadanas -->
+        <!-- Área 2 (ID oficial = 2): Matemáticas -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -324,19 +169,39 @@
             android:orientation="vertical"
             android:padding="16dp">
 
-            <TextView
-                android:layout_width="wrap_content"
+            <LinearLayout
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="🏛️ Sociales y Ciudadanas"
-                android:textColor="@color/athena_text_primary"
-                android:textSize="16sp"
-                android:textStyle="bold" />
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="📐 Matemáticas"
+                    android:textColor="@color/athena_text_primary"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvBadgeMatematicas"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_badge_accent"
+                    android:paddingHorizontal="8dp"
+                    android:paddingVertical="3dp"
+                    android:text="Cargando..."
+                    android:textColor="#60A5FA"
+                    android:textSize="11sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="6dp"
-                android:text="Historia, geografía, constitución y análisis de perspectivas."
+                android:text="Razonamiento cuantitativo, álgebra, estadística y geometría."
                 android:textColor="@color/athena_text_secondary"
                 android:textSize="13sp" />
 
@@ -348,47 +213,230 @@
                 android:orientation="horizontal">
 
                 <TextView
-                    android:layout_width="wrap_content"
+                    android:id="@+id/tvAnsweredMatematicas"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:text="Dominio Estimado"
+                    android:layout_weight="1"
+                    android:text="Sin respuestas registradas"
                     android:textColor="@color/athena_text_secondary"
                     android:textSize="12sp" />
 
-                <View
-                    android:layout_width="0dp"
-                    android:layout_height="0dp"
-                    android:layout_weight="1" />
-
                 <TextView
+                    android:id="@+id/tvAccuracyMatematicas"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="80%"
+                    android:text="0%"
                     android:textColor="@color/athena_text_primary"
                     android:textSize="12sp"
                     android:textStyle="bold" />
             </LinearLayout>
 
             <ProgressBar
+                android:id="@+id/pbMatematicas"
                 style="?android:attr/progressBarStyleHorizontal"
                 android:layout_width="match_parent"
                 android:layout_height="6dp"
                 android:layout_marginTop="6dp"
                 android:layout_marginBottom="12dp"
                 android:max="100"
-                android:progress="80"
+                android:progress="0"
                 android:progressTint="@color/athena_accent" />
 
             <Button
-                android:id="@+id/btnSociales"
+                android:id="@+id/btnMatematicas"
                 android:layout_width="match_parent"
-                android:layout_height="40dp"
+                android:layout_height="42dp"
                 android:backgroundTint="@color/athena_primary"
                 android:text="Configurar Práctica ►"
                 android:textColor="@color/athena_text_primary"
                 android:textSize="13sp" />
         </LinearLayout>
 
-        <!-- Card 5: Inglés -->
+        <!-- Área 3 (ID oficial = 3): Ciencias Naturales -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            android:background="@drawable/bg_card_dark"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="🧪 Ciencias Naturales"
+                    android:textColor="@color/athena_text_primary"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvBadgeCiencias"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_badge_accent"
+                    android:paddingHorizontal="8dp"
+                    android:paddingVertical="3dp"
+                    android:text="Cargando..."
+                    android:textColor="#60A5FA"
+                    android:textSize="11sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="Biología, física, química y ciencia, tecnología y sociedad."
+                android:textColor="@color/athena_text_secondary"
+                android:textSize="13sp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/tvAnsweredCiencias"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Sin respuestas registradas"
+                    android:textColor="@color/athena_text_secondary"
+                    android:textSize="12sp" />
+
+                <TextView
+                    android:id="@+id/tvAccuracyCiencias"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="0%"
+                    android:textColor="@color/athena_text_primary"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <ProgressBar
+                android:id="@+id/pbCiencias"
+                style="?android:attr/progressBarStyleHorizontal"
+                android:layout_width="match_parent"
+                android:layout_height="6dp"
+                android:layout_marginTop="6dp"
+                android:layout_marginBottom="12dp"
+                android:max="100"
+                android:progress="0"
+                android:progressTint="@color/athena_accent" />
+
+            <Button
+                android:id="@+id/btnCiencias"
+                android:layout_width="match_parent"
+                android:layout_height="42dp"
+                android:backgroundTint="@color/athena_primary"
+                android:text="Configurar Práctica ►"
+                android:textColor="@color/athena_text_primary"
+                android:textSize="13sp" />
+        </LinearLayout>
+
+        <!-- Área 4 (ID oficial = 4): Sociales y Ciudadanas -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            android:background="@drawable/bg_card_dark"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="🏛️ Sociales y Ciudadanas"
+                    android:textColor="@color/athena_text_primary"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvBadgeSociales"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_badge_accent"
+                    android:paddingHorizontal="8dp"
+                    android:paddingVertical="3dp"
+                    android:text="Cargando..."
+                    android:textColor="#60A5FA"
+                    android:textSize="11sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="Historia, geografía, constitución y análisis multiperspectivista."
+                android:textColor="@color/athena_text_secondary"
+                android:textSize="13sp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/tvAnsweredSociales"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Sin respuestas registradas"
+                    android:textColor="@color/athena_text_secondary"
+                    android:textSize="12sp" />
+
+                <TextView
+                    android:id="@+id/tvAccuracySociales"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="0%"
+                    android:textColor="@color/athena_text_primary"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <ProgressBar
+                android:id="@+id/pbSociales"
+                style="?android:attr/progressBarStyleHorizontal"
+                android:layout_width="match_parent"
+                android:layout_height="6dp"
+                android:layout_marginTop="6dp"
+                android:layout_marginBottom="12dp"
+                android:max="100"
+                android:progress="0"
+                android:progressTint="@color/athena_accent" />
+
+            <Button
+                android:id="@+id/btnSociales"
+                android:layout_width="match_parent"
+                android:layout_height="42dp"
+                android:backgroundTint="@color/athena_primary"
+                android:text="Configurar Práctica ►"
+                android:textColor="@color/athena_text_primary"
+                android:textSize="13sp" />
+        </LinearLayout>
+
+        <!-- Área 5 (ID oficial = 5): Inglés -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -397,19 +445,39 @@
             android:orientation="vertical"
             android:padding="16dp">
 
-            <TextView
-                android:layout_width="wrap_content"
+            <LinearLayout
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="🌍 Inglés"
-                android:textColor="@color/athena_text_primary"
-                android:textSize="16sp"
-                android:textStyle="bold" />
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="🌍 Inglés"
+                    android:textColor="@color/athena_text_primary"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvBadgeIngles"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_badge_accent"
+                    android:paddingHorizontal="8dp"
+                    android:paddingVertical="3dp"
+                    android:text="Cargando..."
+                    android:textColor="#60A5FA"
+                    android:textSize="11sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="6dp"
-                android:text="Vocabulario, gramática y comprensión lectora (A1 a B1+)."
+                android:text="Vocabulario, avisos, conversaciones, gramática y comprensión lectora."
                 android:textColor="@color/athena_text_secondary"
                 android:textSize="13sp" />
 
@@ -421,40 +489,39 @@
                 android:orientation="horizontal">
 
                 <TextView
-                    android:layout_width="wrap_content"
+                    android:id="@+id/tvAnsweredIngles"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:text="Dominio Estimado"
+                    android:layout_weight="1"
+                    android:text="Sin respuestas registradas"
                     android:textColor="@color/athena_text_secondary"
                     android:textSize="12sp" />
 
-                <View
-                    android:layout_width="0dp"
-                    android:layout_height="0dp"
-                    android:layout_weight="1" />
-
                 <TextView
+                    android:id="@+id/tvAccuracyIngles"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="30%"
+                    android:text="0%"
                     android:textColor="@color/athena_text_primary"
                     android:textSize="12sp"
                     android:textStyle="bold" />
             </LinearLayout>
 
             <ProgressBar
+                android:id="@+id/pbIngles"
                 style="?android:attr/progressBarStyleHorizontal"
                 android:layout_width="match_parent"
                 android:layout_height="6dp"
                 android:layout_marginTop="6dp"
                 android:layout_marginBottom="12dp"
                 android:max="100"
-                android:progress="30"
+                android:progress="0"
                 android:progressTint="@color/athena_accent" />
 
             <Button
                 android:id="@+id/btnIngles"
                 android:layout_width="match_parent"
-                android:layout_height="40dp"
+                android:layout_height="42dp"
                 android:backgroundTint="@color/athena_primary"
                 android:text="Configurar Práctica ►"
                 android:textColor="@color/athena_text_primary"

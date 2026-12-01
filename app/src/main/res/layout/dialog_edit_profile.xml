@@ -4,7 +4,7 @@
     android:layout_height="wrap_content"
     android:background="@color/athena_background"
     android:orientation="vertical"
-    android:padding="24dp">
+    android:padding="22dp">
 
     <TextView
         android:layout_width="wrap_content"
@@ -18,15 +18,15 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="4dp"
-        android:layout_marginBottom="20dp"
-        android:text="Actualiza tu información personal y académica"
+        android:layout_marginBottom="16dp"
+        android:text="Actualiza tus datos reales en ATHENA"
         android:textColor="@color/athena_text_secondary"
         android:textSize="13sp" />
 
     <com.google.android.material.textfield.TextInputLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="12dp"
+        android:layout_marginBottom="10dp"
         android:textColorHint="@color/athena_text_secondary">
 
         <com.google.android.material.textfield.TextInputEditText
@@ -42,14 +42,30 @@
     <com.google.android.material.textfield.TextInputLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="12dp"
+        android:layout_marginBottom="10dp"
+        android:textColorHint="@color/athena_text_secondary">
+
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/etPhone"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Teléfono"
+            android:inputType="phone"
+            android:textColor="@color/athena_text_primary"
+            android:textSize="14sp" />
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <com.google.android.material.textfield.TextInputLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="10dp"
         android:textColorHint="@color/athena_text_secondary">
 
         <com.google.android.material.textfield.TextInputEditText
             android:id="@+id/etSchool"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="Colegio"
+            android:hint="Grado escolar (Ej. Grado 11°)"
             android:inputType="text"
             android:textColor="@color/athena_text_primary"
             android:textSize="14sp" />
@@ -58,15 +74,15 @@
     <com.google.android.material.textfield.TextInputLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="12dp"
+        android:layout_marginBottom="10dp"
         android:textColorHint="@color/athena_text_secondary">
 
         <com.google.android.material.textfield.TextInputEditText
             android:id="@+id/etGoal"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="Meta ICFES (Ej. 400 pts)"
-            android:inputType="text"
+            android:hint="Meta de puntaje ICFES (0 - 500)"
+            android:inputType="number"
             android:textColor="@color/athena_text_primary"
             android:textSize="14sp" />
     </com.google.android.material.textfield.TextInputLayout>
@@ -74,16 +90,16 @@
     <com.google.android.material.textfield.TextInputLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="24dp"
+        android:layout_marginBottom="20dp"
         android:textColorHint="@color/athena_text_secondary">
 
         <com.google.android.material.textfield.TextInputEditText
             android:id="@+id/etEmail"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="Correo electrónico"
+            android:hint="Correo electrónico (Solo lectura)"
             android:inputType="textEmailAddress"
-            android:textColor="@color/athena_text_primary"
+            android:textColor="@color/athena_text_secondary"
             android:textSize="14sp" />
     </com.google.android.material.textfield.TextInputLayout>
 

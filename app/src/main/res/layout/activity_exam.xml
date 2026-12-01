@@ -4,26 +4,58 @@
     android:layout_height="match_parent"
     android:background="@color/athena_background"
     android:orientation="vertical"
-    android:padding="16dp">
+    android:padding="14dp">
 
-    <!-- Top Header: Subject & Timer -->
+    <!-- Encabezado: Título, Mapa de preguntas y Cronómetro real -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="12dp"
+        android:layout_marginBottom="10dp"
         android:background="@drawable/bg_card_dark"
         android:gravity="center_vertical"
         android:orientation="horizontal"
         android:padding="12dp">
 
-        <TextView
-            android:id="@+id/tvExamTitle"
+        <LinearLayout
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:text="Simulacro Oficial Saber 11"
-            android:textColor="@color/athena_text_primary"
-            android:textSize="15sp"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/tvExamTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:text="Evaluación Oficial ATHENA"
+                android:textColor="@color/athena_text_primary"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvExamStatusCounters"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text="Cargando..."
+                android:textColor="@color/athena_text_secondary"
+                android:textSize="11sp" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/btnQuestionMap"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="8dp"
+            android:background="@drawable/bg_badge_accent"
+            android:clickable="true"
+            android:focusable="true"
+            android:paddingHorizontal="10dp"
+            android:paddingVertical="6dp"
+            android:text="Mapa"
+            android:textColor="#60A5FA"
+            android:textSize="12sp"
             android:textStyle="bold" />
 
         <TextView
@@ -33,23 +65,24 @@
             android:background="#16233B"
             android:paddingHorizontal="10dp"
             android:paddingVertical="6dp"
-            android:text="04:30:00"
+            android:text="--:--"
             android:textColor="#F6AD55"
-            android:textSize="14sp"
+            android:textSize="13sp"
             android:textStyle="bold" />
     </LinearLayout>
 
-    <!-- Progress & Question Counter -->
+    <!-- Barra de progreso y botón de marcar para revisión -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="16dp"
+        android:layout_marginBottom="10dp"
         android:orientation="vertical">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="6dp"
+            android:layout_marginBottom="5dp"
+            android:gravity="center_vertical"
             android:orientation="horizontal">
 
             <TextView
@@ -57,9 +90,22 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:text="Pregunta 1 de 5"
+                android:text="Preparando reactivos..."
                 android:textColor="@color/athena_text_secondary"
-                android:textSize="13sp" />
+                android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/btnFlagQuestion"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:clickable="true"
+                android:focusable="true"
+                android:paddingHorizontal="8dp"
+                android:paddingVertical="3dp"
+                android:text="🏳️ Marcar revisión"
+                android:textColor="#94A3B8"
+                android:textSize="12sp"
+                android:visibility="gone" />
         </LinearLayout>
 
         <ProgressBar
@@ -67,36 +113,197 @@
             style="?android:attr/progressBarStyleHorizontal"
             android:layout_width="match_parent"
             android:layout_height="6dp"
-            android:max="5"
-            android:progress="1"
+            android:max="100"
+            android:progress="0"
             android:progressTint="#3B82F6" />
     </LinearLayout>
 
-    <ScrollView
+    <!-- Estado de Carga / Error -->
+    <LinearLayout
+        android:id="@+id/layoutExamState"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
-        android:fillViewport="true">
+        android:gravity="center"
+        android:orientation="vertical"
+        android:padding="24dp"
+        android:visibility="visible">
+
+        <ProgressBar
+            android:id="@+id/pbExamState"
+            android:layout_width="42dp"
+            android:layout_height="42dp"
+            android:layout_marginBottom="14dp" />
+
+        <TextView
+            android:id="@+id/tvExamStateMessage"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:text="Consultando preguntas oficiales en Question Bank..."
+            android:textColor="@color/athena_text_primary"
+            android:textSize="14sp" />
+
+        <Button
+            android:id="@+id/btnRetryLoadExam"
+            android:layout_width="wrap_content"
+            android:layout_height="44dp"
+            android:layout_marginTop="16dp"
+            android:backgroundTint="@color/athena_primary"
+            android:text="Reintentar"
+            android:textColor="@color/athena_text_primary"
+            android:visibility="gone" />
+    </LinearLayout>
+
+    <!-- Contenido desplazable de Estímulo + Pregunta + Opciones + Retroalimentación -->
+    <ScrollView
+        android:id="@+id/scrollExamContent"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true"
+        android:visibility="gone">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical">
 
-            <!-- Question Statement Card -->
-            <TextView
-                android:id="@+id/tvQuestionText"
+            <!-- Tarjeta de Estímulo / Contexto Compartido (permanece accesible para todo el grupo) -->
+            <LinearLayout
+                android:id="@+id/layoutStimulusCard"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="16dp"
-                android:background="@drawable/bg_card_dark"
-                android:padding="16dp"
-                android:text="Cargando pregunta..."
-                android:textColor="@color/athena_text_primary"
-                android:textSize="16sp"
-                android:textStyle="bold" />
+                android:layout_marginBottom="12dp"
+                android:background="#0F1C36"
+                android:orientation="vertical"
+                android:padding="14dp"
+                android:visibility="gone">
 
-            <!-- Options Container -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/tvStimulusGroupBadge"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="📖 Contexto de lectura"
+                        android:textColor="#60A5FA"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/btnToggleStimulus"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:paddingHorizontal="8dp"
+                        android:paddingVertical="4dp"
+                        android:text="Contraer ▲"
+                        android:textColor="#F6AD55"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/layoutStimulusBody"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/tvStimulusTitle"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="6dp"
+                        android:textColor="@color/athena_text_primary"
+                        android:textSize="15sp"
+                        android:textStyle="bold"
+                        android:visibility="gone" />
+
+                    <TextView
+                        android:id="@+id/tvStimulusInstructions"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="6dp"
+                        android:textColor="#FBBF24"
+                        android:textSize="12sp"
+                        android:textStyle="italic"
+                        android:visibility="gone" />
+
+                    <LinearLayout
+                        android:id="@+id/containerStimulusImages"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:visibility="gone" />
+
+                    <TextView
+                        android:id="@+id/tvStimulusText"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:lineSpacingExtra="4dp"
+                        android:textColor="#E2E8F0"
+                        android:textSize="14sp"
+                        android:visibility="gone" />
+
+                    <TextView
+                        android:id="@+id/tvStimulusVisualTranscription"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:background="#16233B"
+                        android:padding="8dp"
+                        android:textColor="#CBD5E1"
+                        android:textSize="12sp"
+                        android:visibility="gone" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Tarjeta del Enunciado de la Pregunta -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                android:background="@drawable/bg_card_dark"
+                android:orientation="vertical"
+                android:padding="14dp">
+
+                <TextView
+                    android:id="@+id/tvQuestionSubjectBadge"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="6dp"
+                    android:text="Área ICFES"
+                    android:textColor="#60A5FA"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvQuestionText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:lineSpacingExtra="4dp"
+                    android:textColor="@color/athena_text_primary"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+
+                <LinearLayout
+                    android:id="@+id/containerQuestionImages"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:orientation="vertical"
+                    android:visibility="gone" />
+            </LinearLayout>
+
+            <!-- Contenedor Dinámico de Opciones (soporta texto e imagen por opción) -->
             <RadioGroup
                 android:id="@+id/radioGroupOptions"
                 android:layout_width="match_parent"
@@ -107,62 +314,139 @@
                     android:id="@+id/rbOptionA"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginBottom="10dp"
+                    android:layout_marginBottom="8dp"
                     android:background="@drawable/bg_card_dark"
                     android:padding="14dp"
                     android:text="Opción A"
                     android:textColor="@color/athena_text_primary"
                     android:textSize="14sp" />
 
+                <LinearLayout
+                    android:id="@+id/containerOptionImageA"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
+                    android:orientation="vertical"
+                    android:visibility="gone" />
+
                 <RadioButton
                     android:id="@+id/rbOptionB"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginBottom="10dp"
+                    android:layout_marginBottom="8dp"
                     android:background="@drawable/bg_card_dark"
                     android:padding="14dp"
                     android:text="Opción B"
                     android:textColor="@color/athena_text_primary"
                     android:textSize="14sp" />
 
+                <LinearLayout
+                    android:id="@+id/containerOptionImageB"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
+                    android:orientation="vertical"
+                    android:visibility="gone" />
+
                 <RadioButton
                     android:id="@+id/rbOptionC"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginBottom="10dp"
+                    android:layout_marginBottom="8dp"
                     android:background="@drawable/bg_card_dark"
-                    android:padding="14sp"
+                    android:padding="14dp"
                     android:text="Opción C"
                     android:textColor="@color/athena_text_primary"
                     android:textSize="14sp" />
+
+                <LinearLayout
+                    android:id="@+id/containerOptionImageC"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
+                    android:orientation="vertical"
+                    android:visibility="gone" />
 
                 <RadioButton
                     android:id="@+id/rbOptionD"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginBottom="10dp"
+                    android:layout_marginBottom="8dp"
                     android:background="@drawable/bg_card_dark"
                     android:padding="14dp"
                     android:text="Opción D"
                     android:textColor="@color/athena_text_primary"
                     android:textSize="14sp" />
+
+                <LinearLayout
+                    android:id="@+id/containerOptionImageD"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
+                    android:orientation="vertical"
+                    android:visibility="gone" />
             </RadioGroup>
+
+            <!-- Botón de confirmación inmediata exclusivo de Modo Práctica -->
+            <Button
+                android:id="@+id/btnConfirmPracticeAnswer"
+                android:layout_width="match_parent"
+                android:layout_height="46dp"
+                android:layout_marginTop="4dp"
+                android:layout_marginBottom="10dp"
+                android:backgroundTint="@color/athena_accent"
+                android:text="Comprobar Respuesta ✓"
+                android:textColor="@color/athena_background"
+                android:textStyle="bold"
+                android:visibility="gone" />
+
+            <!-- Tarjeta de Retroalimentación Inmediata (Modo Práctica) -->
+            <LinearLayout
+                android:id="@+id/layoutPracticeFeedback"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="14dp"
+                android:background="#12213A"
+                android:orientation="vertical"
+                android:padding="14dp"
+                android:visibility="gone">
+
+                <TextView
+                    android:id="@+id/tvFeedbackHeader"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Resultado"
+                    android:textColor="#34D399"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvFeedbackExplanation"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:lineSpacingExtra="3dp"
+                    android:textColor="#E2E8F0"
+                    android:textSize="13sp" />
+            </LinearLayout>
 
         </LinearLayout>
     </ScrollView>
 
-    <!-- Bottom Navigation Buttons -->
+    <!-- Barra Inferior de Navegación -->
     <LinearLayout
+        android:id="@+id/layoutBottomControls"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="12dp"
-        android:orientation="horizontal">
+        android:layout_marginTop="10dp"
+        android:orientation="horizontal"
+        android:visibility="gone">
 
         <Button
             android:id="@+id/btnPrev"
             android:layout_width="0dp"
             android:layout_height="48dp"
-            android:layout_marginEnd="8dp"
+            android:layout_marginEnd="6dp"
             android:layout_weight="1"
             android:backgroundTint="@color/athena_card_background"
             android:text="Anterior"
@@ -172,7 +456,7 @@
             android:id="@+id/btnNext"
             android:layout_width="0dp"
             android:layout_height="48dp"
-            android:layout_marginStart="8dp"
+            android:layout_marginStart="6dp"
             android:layout_weight="1"
             android:backgroundTint="@color/athena_primary"
             android:text="Siguiente"

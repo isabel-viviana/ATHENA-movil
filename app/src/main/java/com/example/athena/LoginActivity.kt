@@ -2,6 +2,7 @@ package com.example.athena
 
 import android.content.Intent
 import android.os.Bundle
+import android.util.Patterns
 import android.widget.Button
 import android.widget.EditText
 import android.widget.TextView
@@ -11,9 +12,9 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.lifecycleScope
 import com.example.athena.data.api.ApiClient
+import com.example.athena.data.api.ApiErrorParser
 import com.example.athena.data.api.SessionManager
 import com.example.athena.data.models.LoginRequest
-import com.example.athena.data.models.UserDto
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -24,7 +25,14 @@ class LoginActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
 
         val sessionManager = SessionManager.getInstance(this)
-        if (sessionManager.isLoggedIn()) {
+        if (intent.getBooleanExtra("SESSION_EXPIRED", false)) {
+            sessionManager.clearSession()
+            Toast.makeText(
+                this,
+                "Tu sesión expiró o fue cerrada en otro dispositivo. Inicia sesión nuevamente.",
+                Toast.LENGTH_LONG
+            ).show()
+        } else if (sessionManager.isLoggedIn()) {
             startActivity(Intent(this, MainActivity::class.java))
             finish()
             return
@@ -36,7 +44,12 @@ class LoginActivity : AppCompatActivity() {
         ViewCompat.setOnApplyWindowInsetsListener(rootScrollView) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             val basePadding = (20 * resources.displayMetrics.density).toInt()
-            v.setPadding(basePadding, systemBars.top + basePadding, basePadding, systemBars.bottom + basePadding)
+            v.setPadding(
+                basePadding,
+                systemBars.top + basePadding,
+                basePadding,
+                systemBars.bottom + basePadding
+            )
             insets
         }
 
@@ -51,10 +64,15 @@ class LoginActivity : AppCompatActivity() {
 
         btnLogin.setOnClickListener {
             val email = etEmail.text.toString().trim()
-            val password = etPassword.text.toString().trim()
+            val password = etPassword.text.toString()
 
             if (email.isEmpty() || password.isEmpty()) {
                 Toast.makeText(this, R.string.error_empty_fields, Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
+            }
+
+            if (!Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
+                Toast.makeText(this, R.string.error_invalid_email, Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
             }
 
@@ -62,52 +80,62 @@ class LoginActivity : AppCompatActivity() {
             btnLogin.text = getString(R.string.loading_message)
 
             lifecycleScope.launch(Dispatchers.IO) {
-                var loginSuccess = false
-                var welcomeName = email
-
                 try {
-                    val api = ApiClient.getApiService(this@LoginActivity)
+                    val api = ApiClient.getCoreService(this@LoginActivity)
                     val response = api.login(LoginRequest(email = email, password = password))
 
                     if (response.isSuccessful && response.body() != null) {
                         val authBody = response.body()!!
-                        val token = authBody.token ?: authBody.access_token ?: "demo_token_athena"
-                        sessionManager.saveToken(token)
-                        if (authBody.user != null) {
-                            sessionManager.saveUser(authBody.user)
-                            welcomeName = authBody.user.full_name
-                        } else {
-                            sessionManager.saveUser(UserDto(id = 1, full_name = email, email = email))
+                        val token = authBody.resolveToken()
+                        val user = authBody.resolveUser()
+
+                        if (token.isNullOrBlank() || user == null) {
+                            withContext(Dispatchers.Main) {
+                                btnLogin.isEnabled = true
+                                btnLogin.text = getString(R.string.login_button)
+                                Toast.makeText(
+                                    this@LoginActivity,
+                                    "Respuesta de autenticación incompleta del servidor.",
+                                    Toast.LENGTH_LONG
+                                ).show()
+                            }
+                            return@launch
                         }
-                        loginSuccess = true
+
+                        sessionManager.saveToken(token)
+                        sessionManager.saveUser(user)
+
+                        withContext(Dispatchers.Main) {
+                            btnLogin.isEnabled = true
+                            btnLogin.text = getString(R.string.login_button)
+                            Toast.makeText(
+                                this@LoginActivity,
+                                "¡Bienvenido, ${user.full_name}!",
+                                Toast.LENGTH_SHORT
+                            ).show()
+                            val mainIntent = Intent(this@LoginActivity, MainActivity::class.java).apply {
+                                flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+                            }
+                            startActivity(mainIntent)
+                            finish()
+                        }
                     } else {
-                        // Fallback graceful login for demonstration / testing when backend rejects or is offline
-                        sessionManager.saveToken("demo_token_athena")
-                        sessionManager.saveUser(UserDto(id = 1, full_name = email, email = email))
-                        loginSuccess = true
+                        val errorMsg = ApiErrorParser.parseHttpError(
+                            response,
+                            "No fue posible iniciar sesión. Verifica tus credenciales."
+                        )
+                        withContext(Dispatchers.Main) {
+                            btnLogin.isEnabled = true
+                            btnLogin.text = getString(R.string.login_button)
+                            Toast.makeText(this@LoginActivity, errorMsg, Toast.LENGTH_LONG).show()
+                        }
                     }
                 } catch (e: Exception) {
-                    // Offline / Demo fallback when server is unreachable
-                    sessionManager.saveToken("demo_token_athena")
-                    sessionManager.saveUser(UserDto(id = 1, full_name = email, email = email))
-                    loginSuccess = true
-                }
-
-                withContext(Dispatchers.Main) {
-                    btnLogin.isEnabled = true
-                    btnLogin.text = getString(R.string.login_button)
-
-                    if (loginSuccess) {
-                        Toast.makeText(
-                            this@LoginActivity,
-                            "¡Bienvenido, $welcomeName!",
-                            Toast.LENGTH_SHORT
-                        ).show()
-                        val intent = Intent(this@LoginActivity, MainActivity::class.java)
-                        startActivity(intent)
-                        finish()
-                    } else {
-                        Toast.makeText(this@LoginActivity, "Credenciales incorrectas", Toast.LENGTH_LONG).show()
+                    val netError = ApiErrorParser.parseThrowable(e, "Laravel Core (:8000)")
+                    withContext(Dispatchers.Main) {
+                        btnLogin.isEnabled = true
+                        btnLogin.text = getString(R.string.login_button)
+                        Toast.makeText(this@LoginActivity, netError, Toast.LENGTH_LONG).show()
                     }
                 }
             }

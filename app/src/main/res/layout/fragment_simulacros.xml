@@ -2,9 +2,12 @@
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#0A0F1D"
+    android:background="@color/athena_background"
+    android:clipToPadding="false"
     android:fillViewport="true"
-    android:padding="16dp">
+    android:paddingHorizontal="16dp"
+    android:paddingTop="16dp"
+    android:paddingBottom="100dp">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -14,21 +17,90 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Exámenes de Simulación"
+            android:text="Simulacros Oficiales ICFES"
             android:textColor="#FFFFFF"
             android:textSize="22sp"
             android:textStyle="bold" />
 
         <TextView
+            android:id="@+id/tvSimulacrosSubtitle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
-            android:layout_marginBottom="16dp"
-            android:text="Simula las condiciones reales del examen oficial"
+            android:layout_marginBottom="14dp"
+            android:text="Presenta Primera Sesión, Segunda Sesión o Diagnóstico Rápido bajo condiciones reales."
             android:textColor="#94A3B8"
-            android:textSize="14sp" />
+            android:textSize="13sp" />
 
-        <!-- Simulacro 1 -->
+        <ProgressBar
+            android:id="@+id/pbSimulacrosLoading"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent"
+            android:layout_height="6dp"
+            android:layout_marginBottom="12dp"
+            android:indeterminate="true"
+            android:progressTint="@color/athena_accent" />
+
+        <!-- Banner dinámico de Recuperación de Simulacro Activo (GET /student/exams/active) -->
+        <LinearLayout
+            android:id="@+id/cardActiveExamBanner"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            android:background="#0F2544"
+            android:orientation="vertical"
+            android:padding="16dp"
+            android:visibility="gone">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="⏱️ SIMULACRO ACTIVO EN PROGRESO"
+                android:textColor="#60A5FA"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvActiveExamTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:textColor="#FFFFFF"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvActiveExamInfo"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:textColor="#CBD5E1"
+                android:textSize="13sp" />
+
+            <Button
+                android:id="@+id/btnResumeActiveExam"
+                android:layout_width="match_parent"
+                android:layout_height="44dp"
+                android:layout_marginTop="12dp"
+                android:backgroundTint="#0284C7"
+                android:text="Continuar Simulacro donde quedé ►"
+                android:textColor="#FFFFFF"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <!-- Aviso oficial del backend (configOptions.notice) -->
+        <TextView
+            android:id="@+id/tvBackendConfigNotice"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="14dp"
+            android:background="#121D38"
+            android:padding="12dp"
+            android:textColor="#CBD5E1"
+            android:textSize="12sp"
+            android:visibility="gone" />
+
+        <!-- Tarjeta 1: Simulacro Estructurado por Sesiones Oficiales (Sesión 1 y Sesión 2 PDF) -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -37,275 +109,111 @@
             android:orientation="vertical"
             android:padding="16dp">
 
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:background="@drawable/bg_badge_accent"
-                    android:paddingHorizontal="8dp"
-                    android:paddingVertical="4dp"
-                    android:text="MÁS POPULAR"
-                    android:textColor="#60A5FA"
-                    android:textSize="10sp"
-                    android:textStyle="bold" />
-
-                <View
-                    android:layout_width="0dp"
-                    android:layout_height="0dp"
-                    android:layout_weight="1" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="⭐ 4.9 (1.2k)"
-                    android:textColor="#FBBF24"
-                    android:textSize="12sp" />
-            </LinearLayout>
-
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
-                android:text="Simulacro Tipo Admisión 2026-I"
-                android:textColor="#FFFFFF"
-                android:textSize="18sp"
+                android:background="@drawable/bg_badge_accent"
+                android:paddingHorizontal="8dp"
+                android:paddingVertical="4dp"
+                android:text="ESTRUCTURA REGLAMENTARIA SABER 11"
+                android:textColor="#60A5FA"
+                android:textSize="10sp"
                 android:textStyle="bold" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="Simulacro por Sesiones ICFES (1.ª y 2.ª Sesión)"
+                android:textColor="#FFFFFF"
+                android:textSize="17sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvStructuredSessionDesc"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
-                android:text="Evaluación integral de todas las áreas académicas con ponderación oficial."
+                android:text="Selecciona áreas habilitadas de Primera Sesión (Mañana) o Segunda Sesión (Tarde), cantidad de reactivos y límite de tiempo."
                 android:textColor="#94A3B8"
                 android:textSize="13sp" />
 
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="📝 100 Preguntas"
-                    android:textColor="#CBD5E1"
-                    android:textSize="13sp" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="16dp"
-                    android:text="⏱️ 180 Minutos"
-                    android:textColor="#CBD5E1"
-                    android:textSize="13sp" />
-            </LinearLayout>
-
-            <TextView
+            <Button
                 android:id="@+id/btn_iniciar_simulacro_1"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                android:background="@drawable/bg_accent_button"
-                android:gravity="center"
-                android:paddingVertical="12dp"
-                android:text="Iniciar Simulacro"
+                android:layout_height="46dp"
+                android:layout_marginTop="14dp"
+                android:backgroundTint="@color/athena_primary"
+                android:text="Configurar Sesión 1 / Sesión 2 ►"
                 android:textColor="#FFFFFF"
-                android:textSize="14sp"
+                android:textSize="13sp"
                 android:textStyle="bold" />
         </LinearLayout>
 
-        <!-- Simulacro 2 -->
+        <!-- Tarjeta 2: Mini Simulacro Rápido Diagnóstico Multiárea -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="12dp"
+            android:layout_marginBottom="20dp"
             android:background="@drawable/bg_card_dark"
             android:orientation="vertical"
             android:padding="16dp">
 
-            <LinearLayout
-                android:layout_width="match_parent"
+            <TextView
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:background="@drawable/bg_badge_accent"
-                    android:paddingHorizontal="8dp"
-                    android:paddingVertical="4dp"
-                    android:text="RÁPIDO"
-                    android:textColor="#34D399"
-                    android:textSize="10sp"
-                    android:textStyle="bold" />
-
-                <View
-                    android:layout_width="0dp"
-                    android:layout_height="0dp"
-                    android:layout_weight="1" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="⭐ 4.8 (850)"
-                    android:textColor="#FBBF24"
-                    android:textSize="12sp" />
-            </LinearLayout>
+                android:background="@drawable/bg_badge_accent"
+                android:paddingHorizontal="8dp"
+                android:paddingVertical="4dp"
+                android:text="DIAGNÓSTICO ÁGIL"
+                android:textColor="#34D399"
+                android:textSize="10sp"
+                android:textStyle="bold" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="10dp"
-                android:text="Simulacro Express: Razonamiento"
+                android:text="Mini Simulacro Rápido"
                 android:textColor="#FFFFFF"
-                android:textSize="18sp"
+                android:textSize="17sp"
                 android:textStyle="bold" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
-                android:text="Prueba enfocada exclusivamente en Razonamiento Matemático y Verbal."
+                android:text="Evaluación corta de 5 o 10 preguntas reales sobre las áreas publicadas con cronómetro de 15 minutos."
                 android:textColor="#94A3B8"
                 android:textSize="13sp" />
 
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="📝 40 Preguntas"
-                    android:textColor="#CBD5E1"
-                    android:textSize="13sp" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="16dp"
-                    android:text="⏱️ 60 Minutos"
-                    android:textColor="#CBD5E1"
-                    android:textSize="13sp" />
-            </LinearLayout>
-
-            <TextView
+            <Button
                 android:id="@+id/btn_iniciar_simulacro_2"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                android:background="@drawable/bg_accent_button"
-                android:gravity="center"
-                android:paddingVertical="12dp"
-                android:text="Iniciar Simulacro"
+                android:layout_height="46dp"
+                android:layout_marginTop="14dp"
+                android:backgroundTint="#0D9488"
+                android:text="Iniciar Mini Simulacro Rápido ►"
                 android:textColor="#FFFFFF"
-                android:textSize="14sp"
+                android:textSize="13sp"
                 android:textStyle="bold" />
         </LinearLayout>
 
-        <!-- Simulacro 3 -->
+        <!-- Sección: Historial Real de Simulacros Finalizados -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="10dp"
+            android:text="📜 Historial de Simulacros Presentados"
+            android:textColor="#FFFFFF"
+            android:textSize="17sp"
+            android:textStyle="bold" />
+
         <LinearLayout
+            android:id="@+id/containerExamHistory"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="24dp"
-            android:background="@drawable/bg_card_dark"
-            android:orientation="vertical"
-            android:padding="16dp">
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:background="@drawable/bg_badge_accent"
-                    android:paddingHorizontal="8dp"
-                    android:paddingVertical="4dp"
-                    android:text="ÁREA CIENCIAS"
-                    android:textColor="#A78BFA"
-                    android:textSize="10sp"
-                    android:textStyle="bold" />
-
-                <View
-                    android:layout_width="0dp"
-                    android:layout_height="0dp"
-                    android:layout_weight="1" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="⭐ 4.9 (610)"
-                    android:textColor="#FBBF24"
-                    android:textSize="12sp" />
-            </LinearLayout>
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
-                android:text="Simulacro Especial: Bloque Ciencias"
-                android:textColor="#FFFFFF"
-                android:textSize="18sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
-                android:text="Examen específico para carreras de Medicina, Ingeniería y Biología."
-                android:textColor="#94A3B8"
-                android:textSize="13sp" />
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="📝 80 Preguntas"
-                    android:textColor="#CBD5E1"
-                    android:textSize="13sp" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="16dp"
-                    android:text="⏱️ 150 Minutos"
-                    android:textColor="#CBD5E1"
-                    android:textSize="13sp" />
-            </LinearLayout>
-
-            <TextView
-                android:id="@+id/btn_iniciar_simulacro_3"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                android:background="@drawable/bg_accent_button"
-                android:gravity="center"
-                android:paddingVertical="12dp"
-                android:text="Iniciar Simulacro"
-                android:textColor="#FFFFFF"
-                android:textSize="14sp"
-                android:textStyle="bold" />
-        </LinearLayout>
+            android:orientation="vertical" />
 
     </LinearLayout>
 </ScrollView>

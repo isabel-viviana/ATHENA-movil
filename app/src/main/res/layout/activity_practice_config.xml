@@ -14,8 +14,8 @@
         android:layout_height="wrap_content"
         android:orientation="vertical">
 
-        <!-- Header -->
         <TextView
+            android:id="@+id/tvPracticeConfigTitle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Configurar Práctica"
@@ -32,6 +32,34 @@
             android:text="Entrenamiento focalizado por área"
             android:textColor="@color/athena_text_secondary"
             android:textSize="13sp" />
+
+        <!-- Estado real de disponibilidad y preguntas pendientes -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="14dp"
+            android:background="#121D38"
+            android:orientation="vertical"
+            android:padding="14dp">
+
+            <TextView
+                android:id="@+id/tvBankAvailabilityTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Verificando preguntas disponibles..."
+                android:textColor="#60A5FA"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvBankAvailabilityDetail"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="Consultando tu historial para no repetir reactivos ya completados."
+                android:textColor="@color/athena_text_secondary"
+                android:textSize="12sp" />
+        </LinearLayout>
 
         <!-- Config Card -->
         <LinearLayout
@@ -62,7 +90,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Cantidad de preguntas"
+                    android:text="Cantidad objetivo de preguntas (se respetan bloques de lectura completos)"
                     android:textColor="@color/athena_text_secondary"
                     android:textSize="12sp" />
 
@@ -70,33 +98,39 @@
                     android:id="@+id/rgQuestionsCount"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="6dp"
-                    android:orientation="horizontal">
+                    android:layout_marginTop="8dp"
+                    android:orientation="vertical">
 
                     <RadioButton
                         android:id="@+id/rbCount10"
-                        android:layout_width="wrap_content"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginEnd="12dp"
-                        android:text="10 reactivos"
+                        android:checked="true"
+                        android:text="10 reactivos (~20 min)"
                         android:textColor="@color/athena_text_primary"
                         android:textSize="13sp" />
 
                     <RadioButton
                         android:id="@+id/rbCount15"
-                        android:layout_width="wrap_content"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginEnd="12dp"
-                        android:text="15 reactivos"
+                        android:text="15 reactivos (~30 min)"
                         android:textColor="@color/athena_text_primary"
                         android:textSize="13sp" />
 
                     <RadioButton
                         android:id="@+id/rbCount25"
-                        android:layout_width="wrap_content"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:checked="true"
-                        android:text="25 (Estándar)"
+                        android:text="25 reactivos (~50 min)"
+                        android:textColor="@color/athena_text_primary"
+                        android:textSize="13sp" />
+
+                    <RadioButton
+                        android:id="@+id/rbCountAll"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Todas las disponibles del área"
                         android:textColor="@color/athena_text_primary"
                         android:textSize="13sp" />
                 </RadioGroup>
@@ -106,18 +140,21 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="6dp"
-                android:text="Dificultad"
+                android:text="Prioridad de dificultad"
                 android:textColor="@color/athena_text_secondary"
                 android:textSize="13sp" />
 
             <TextView
+                android:id="@+id/tvDifficultySelector"
                 android:layout_width="match_parent"
                 android:layout_height="44dp"
                 android:layout_marginBottom="16dp"
-                android:background="@drawable/bg_card_dark"
+                android:background="#121D38"
+                android:clickable="true"
+                android:focusable="true"
                 android:gravity="center_vertical"
                 android:paddingHorizontal="12dp"
-                android:text="Media (Estándar) ▼"
+                android:text="Todas las dificultades (Recomendado) ▼"
                 android:textColor="@color/athena_text_primary"
                 android:textSize="14sp" />
 
@@ -131,14 +168,15 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="Tiempo estimado"
+                    android:text="Tiempo sugerido"
                     android:textColor="@color/athena_text_secondary"
                     android:textSize="13sp" />
 
                 <TextView
+                    android:id="@+id/tvEstimatedTime"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="45 minutos"
+                    android:text="~20 minutos"
                     android:textColor="@color/athena_text_primary"
                     android:textSize="14sp"
                     android:textStyle="bold" />
@@ -163,10 +201,11 @@
                 android:src="@drawable/logo_zorrito" />
 
             <TextView
+                android:id="@+id/tvPracticeModeHint"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:text="Las preguntas de práctica provienen del banco oficial verificado de ATHENA."
+                android:text="En modo Práctica recibirás calificación y explicación inmediata al confirmar cada respuesta."
                 android:textColor="@color/athena_text_primary"
                 android:textSize="12sp" />
         </LinearLayout>

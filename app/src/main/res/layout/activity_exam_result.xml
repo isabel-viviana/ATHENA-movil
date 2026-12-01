@@ -6,37 +6,45 @@
     android:clipToPadding="false"
     android:fillViewport="true"
     android:paddingHorizontal="16dp"
-    android:paddingTop="12dp"
-    android:paddingBottom="120dp">
+    android:paddingTop="16dp"
+    android:paddingBottom="96dp">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical">
 
-        <!-- 1. Header -->
         <TextView
             android:id="@+id/tvHeaderTitle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:gravity="center"
-            android:text="¡Simulacro Finalizado!"
+            android:text="Resultados Oficiales"
             android:textColor="@color/athena_text_primary"
-            android:textSize="20sp"
+            android:textSize="21sp"
             android:textStyle="bold" />
 
         <TextView
             android:id="@+id/tvHeaderSubtitle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="2dp"
+            android:layout_marginTop="4dp"
             android:layout_marginBottom="12dp"
             android:gravity="center"
-            android:text="Aquí están tus resultados globales."
+            android:text="Consultando calificación en Question Bank..."
             android:textColor="@color/athena_text_secondary"
             android:textSize="13sp" />
 
-        <!-- 2. Main Score Card (Compact) -->
+        <ProgressBar
+            android:id="@+id/pbResultLoading"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent"
+            android:layout_height="6dp"
+            android:layout_marginBottom="12dp"
+            android:indeterminate="true"
+            android:progressTint="@color/athena_accent" />
+
+        <!-- Tarjeta Principal de Puntaje y Precisión -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -44,46 +52,46 @@
             android:background="@drawable/bg_card_dark"
             android:gravity="center_horizontal"
             android:orientation="vertical"
-            android:padding="14dp">
+            android:padding="16dp">
 
             <TextView
                 android:id="@+id/tvScorePercentage"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="75%"
+                android:text="--%"
                 android:textColor="@color/athena_accent"
-                android:textSize="32sp"
+                android:textSize="34sp"
                 android:textStyle="bold" />
 
             <ProgressBar
                 android:id="@+id/pbScorePercentage"
                 style="?android:attr/progressBarStyleHorizontal"
-                android:layout_width="160dp"
-                android:layout_height="6dp"
+                android:layout_width="180dp"
+                android:layout_height="7dp"
                 android:layout_marginTop="6dp"
                 android:layout_marginBottom="6dp"
                 android:max="100"
-                android:progress="75"
+                android:progress="0"
                 android:progressTint="@color/athena_accent" />
 
             <TextView
+                android:id="@+id/tvGlobalPointsInfo"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
-                android:text="Rendimiento Global"
+                android:text="Efectividad Global"
                 android:textColor="@color/athena_text_secondary"
                 android:textSize="13sp"
                 android:textStyle="bold" />
         </LinearLayout>
 
-        <!-- 3. Four Summary Cards (2x2 Grid, compact) -->
+        <!-- Cuadrícula 2x2 de métricas reales -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="8dp"
             android:orientation="horizontal">
 
-            <!-- Correctas -->
             <LinearLayout
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
@@ -91,7 +99,7 @@
                 android:layout_weight="1"
                 android:background="@drawable/bg_card_dark"
                 android:orientation="vertical"
-                android:padding="10dp">
+                android:padding="12dp">
 
                 <TextView
                     android:layout_width="wrap_content"
@@ -105,13 +113,12 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
-                    android:text="30"
+                    android:text="--"
                     android:textColor="#34D399"
-                    android:textSize="16sp"
+                    android:textSize="18sp"
                     android:textStyle="bold" />
             </LinearLayout>
 
-            <!-- Incorrectas -->
             <LinearLayout
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
@@ -119,7 +126,7 @@
                 android:layout_weight="1"
                 android:background="@drawable/bg_card_dark"
                 android:orientation="vertical"
-                android:padding="10dp">
+                android:padding="12dp">
 
                 <TextView
                     android:layout_width="wrap_content"
@@ -133,9 +140,9 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
-                    android:text="10"
+                    android:text="--"
                     android:textColor="#F87171"
-                    android:textSize="16sp"
+                    android:textSize="18sp"
                     android:textStyle="bold" />
             </LinearLayout>
         </LinearLayout>
@@ -143,10 +150,9 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="12dp"
+            android:layout_marginBottom="14dp"
             android:orientation="horizontal">
 
-            <!-- Omitidas -->
             <LinearLayout
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
@@ -154,12 +160,12 @@
                 android:layout_weight="1"
                 android:background="@drawable/bg_card_dark"
                 android:orientation="vertical"
-                android:padding="10dp">
+                android:padding="12dp">
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Omitidas"
+                    android:text="Sin responder"
                     android:textColor="#94A3B8"
                     android:textSize="11sp" />
 
@@ -168,13 +174,12 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
-                    android:text="5"
+                    android:text="--"
                     android:textColor="#CBD5E1"
-                    android:textSize="16sp"
+                    android:textSize="18sp"
                     android:textStyle="bold" />
             </LinearLayout>
 
-            <!-- Aciertos -->
             <LinearLayout
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
@@ -182,12 +187,12 @@
                 android:layout_weight="1"
                 android:background="@drawable/bg_card_dark"
                 android:orientation="vertical"
-                android:padding="10dp">
+                android:padding="12dp">
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Aciertos"
+                    android:text="Tiempo empleado"
                     android:textColor="#94A3B8"
                     android:textSize="11sp" />
 
@@ -196,14 +201,14 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
-                    android:text="67%"
+                    android:text="--"
                     android:textColor="#60A5FA"
-                    android:textSize="16sp"
+                    android:textSize="18sp"
                     android:textStyle="bold" />
             </LinearLayout>
         </LinearLayout>
 
-        <!-- 4. Panel "Resultados por Área" (Compact) -->
+        <!-- Desempeño Dinámico por Área (0 datos hardcodeados) -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -216,237 +221,49 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="10dp"
-                android:text="Resultados por Área"
+                android:text="Desempeño por Área Evaluada"
                 android:textColor="@color/athena_text_primary"
                 android:textSize="15sp"
                 android:textStyle="bold" />
 
-            <!-- Area 1: Matemáticas -->
             <LinearLayout
+                android:id="@+id/containerSubjectPerformance"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="8dp"
-                android:orientation="vertical">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal">
-
-                    <TextView
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:text="Matemáticas"
-                        android:textColor="@color/athena_text_primary"
-                        android:textSize="12sp" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="8/10"
-                        android:textColor="@color/athena_text_secondary"
-                        android:textSize="12sp" />
-                </LinearLayout>
-
-                <ProgressBar
-                    style="?android:attr/progressBarStyleHorizontal"
-                    android:layout_width="match_parent"
-                    android:layout_height="5dp"
-                    android:layout_marginTop="3dp"
-                    android:max="10"
-                    android:progress="8"
-                    android:progressTint="#34D399" />
-            </LinearLayout>
-
-            <!-- Area 2: Ciencias Naturales -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="8dp"
-                android:orientation="vertical">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal">
-
-                    <TextView
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:text="Ciencias Naturales"
-                        android:textColor="@color/athena_text_primary"
-                        android:textSize="12sp" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="6/10"
-                        android:textColor="@color/athena_text_secondary"
-                        android:textSize="12sp" />
-                </LinearLayout>
-
-                <ProgressBar
-                    style="?android:attr/progressBarStyleHorizontal"
-                    android:layout_width="match_parent"
-                    android:layout_height="5dp"
-                    android:layout_marginTop="3dp"
-                    android:max="10"
-                    android:progress="6"
-                    android:progressTint="#60A5FA" />
-            </LinearLayout>
-
-            <!-- Area 3: Lectura Crítica -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="8dp"
-                android:orientation="vertical">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal">
-
-                    <TextView
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:text="Lectura Crítica"
-                        android:textColor="@color/athena_text_primary"
-                        android:textSize="12sp" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="7/10"
-                        android:textColor="@color/athena_text_secondary"
-                        android:textSize="12sp" />
-                </LinearLayout>
-
-                <ProgressBar
-                    style="?android:attr/progressBarStyleHorizontal"
-                    android:layout_width="match_parent"
-                    android:layout_height="5dp"
-                    android:layout_marginTop="3dp"
-                    android:max="10"
-                    android:progress="7"
-                    android:progressTint="#34D399" />
-            </LinearLayout>
-
-            <!-- Area 4: Sociales y Ciudadanas -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="8dp"
-                android:orientation="vertical">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal">
-
-                    <TextView
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:text="Sociales y Ciudadanas"
-                        android:textColor="@color/athena_text_primary"
-                        android:textSize="12sp" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="5/10"
-                        android:textColor="@color/athena_text_secondary"
-                        android:textSize="12sp" />
-                </LinearLayout>
-
-                <ProgressBar
-                    style="?android:attr/progressBarStyleHorizontal"
-                    android:layout_width="match_parent"
-                    android:layout_height="5dp"
-                    android:layout_marginTop="3dp"
-                    android:max="10"
-                    android:progress="5"
-                    android:progressTint="#F6AD55" />
-            </LinearLayout>
-
-            <!-- Area 5: Inglés -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal">
-
-                    <TextView
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:text="Inglés"
-                        android:textColor="@color/athena_text_primary"
-                        android:textSize="12sp" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="4/10"
-                        android:textColor="@color/athena_text_secondary"
-                        android:textSize="12sp" />
-                </LinearLayout>
-
-                <ProgressBar
-                    style="?android:attr/progressBarStyleHorizontal"
-                    android:layout_width="match_parent"
-                    android:layout_height="5dp"
-                    android:layout_marginTop="3dp"
-                    android:max="10"
-                    android:progress="4"
-                    android:progressTint="#F87171" />
-            </LinearLayout>
+                android:orientation="vertical" />
         </LinearLayout>
 
-        <!-- 5. Action Buttons -->
-        <LinearLayout
+        <!-- Acciones -->
+        <Button
+            android:id="@+id/btnReviewAnswers"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical">
+            android:layout_height="48dp"
+            android:layout_marginBottom="8dp"
+            android:backgroundTint="@color/athena_accent"
+            android:text="🔎 Revisar Respuestas y Justificaciones"
+            android:textColor="@color/athena_background"
+            android:textSize="13sp"
+            android:textStyle="bold" />
 
-            <Button
-                android:id="@+id/btnReviewAnswers"
-                android:layout_width="match_parent"
-                android:layout_height="44dp"
-                android:layout_marginBottom="6dp"
-                android:backgroundTint="@color/athena_card_background"
-                android:text="Revisar Respuestas"
-                android:textColor="@color/athena_text_primary"
-                android:textSize="13sp" />
+        <Button
+            android:id="@+id/btnAiTutor"
+            android:layout_width="match_parent"
+            android:layout_height="46dp"
+            android:layout_marginBottom="8dp"
+            android:backgroundTint="@color/athena_primary"
+            android:text="🤖 Consultar dudas con Tutor IA"
+            android:textColor="@color/athena_text_primary"
+            android:textSize="13sp" />
 
-            <Button
-                android:id="@+id/btnAiTutor"
-                android:layout_width="match_parent"
-                android:layout_height="44dp"
-                android:layout_marginBottom="6dp"
-                android:backgroundTint="@color/athena_primary"
-                android:text="Explicación con Tutor IA"
-                android:textColor="@color/athena_text_primary"
-                android:textSize="13sp" />
-
-            <Button
-                android:id="@+id/btnDashboard"
-                android:layout_width="match_parent"
-                android:layout_height="44dp"
-                android:backgroundTint="@color/athena_card_background"
-                android:text="Hecho"
-                android:textColor="@color/athena_accent"
-                android:textSize="13sp"
-                android:textStyle="bold" />
-        </LinearLayout>
+        <Button
+            android:id="@+id/btnDashboard"
+            android:layout_width="match_parent"
+            android:layout_height="46dp"
+            android:backgroundTint="@color/athena_card_background"
+            android:text="Volver al Panel Principal"
+            android:textColor="@color/athena_accent"
+            android:textSize="13sp"
+            android:textStyle="bold" />
 
     </LinearLayout>
 </ScrollView>

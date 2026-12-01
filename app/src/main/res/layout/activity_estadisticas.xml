@@ -6,197 +6,216 @@
     android:clipToPadding="false"
     android:fillViewport="true"
     android:paddingHorizontal="16dp"
-    android:paddingTop="12dp"
-    android:paddingBottom="120dp">
+    android:paddingTop="14dp"
+    android:paddingBottom="110dp">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical">
 
-        <!-- Header -->
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Estadísticas y Progreso"
-            android:textColor="@color/athena_text_primary"
-            android:textSize="20sp"
-            android:textStyle="bold" />
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="2dp"
-            android:layout_marginBottom="12dp"
-            android:text="Analiza tu rendimiento y sigue mejorando cada día."
-            android:textColor="@color/athena_text_secondary"
-            android:textSize="13sp" />
-
-        <!-- Deep Analysis Button -->
-        <Button
-            android:id="@+id/btnDeepAnalysis"
-            android:layout_width="match_parent"
-            android:layout_height="46dp"
-            android:layout_marginBottom="12dp"
-            android:backgroundTint="@color/athena_accent"
-            android:text="📊 Ver Análisis Profundo"
-            android:textColor="@color/athena_background"
-            android:textSize="14sp"
-            android:textStyle="bold" />
-
-        <!-- 3 Summary Cards -->
+        <!-- Header y Selector de Período (Todo / 30 días / 7 días) -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="12dp"
-            android:orientation="vertical">
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
 
-            <!-- Card 1 -->
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Estadísticas y Progreso"
+                android:textColor="@color/athena_text_primary"
+                android:textSize="20sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/btnPeriodFilter"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_badge_accent"
+                android:clickable="true"
+                android:focusable="true"
+                android:paddingHorizontal="10dp"
+                android:paddingVertical="6dp"
+                android:text="Histórico total ▼"
+                android:textColor="#60A5FA"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tvStatsSubtitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:layout_marginBottom="12dp"
+            android:text="Métricas calculadas en tiempo real a partir de tus respuestas oficiales."
+            android:textColor="@color/athena_text_secondary"
+            android:textSize="12sp" />
+
+        <ProgressBar
+            android:id="@+id/pbStatsLoading"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent"
+            android:layout_height="6dp"
+            android:layout_marginBottom="12dp"
+            android:indeterminate="true"
+            android:progressTint="@color/athena_accent" />
+
+        <!-- Tarjeta Principal: Efectividad Global y Puntaje Real -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="10dp"
+            android:background="@drawable/bg_card_dark"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="EFECTIVIDAD GLOBAL ACUMULADA"
+                android:textColor="@color/athena_text_secondary"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvGlobalAccuracyBig"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text="0%"
+                android:textColor="@color/athena_text_primary"
+                android:textSize="30sp"
+                android:textStyle="bold" />
+
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="8dp"
-                android:background="@drawable/bg_card_dark"
-                android:orientation="vertical"
-                android:padding="14dp">
+                android:layout_marginTop="6dp"
+                android:orientation="horizontal">
 
                 <TextView
+                    android:id="@+id/tvAnsweredSummaryBadge"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="PUNTAJE ESTIMADO ACTUAL"
-                    android:textColor="@color/athena_text_secondary"
+                    android:background="@drawable/bg_badge_accent"
+                    android:paddingHorizontal="8dp"
+                    android:paddingVertical="3dp"
+                    android:text="0 respondidas"
+                    android:textColor="#34D399"
                     android:textSize="11sp"
                     android:textStyle="bold" />
 
                 <TextView
+                    android:id="@+id/tvBestScoreBadge"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
-                    android:text="340"
-                    android:textColor="@color/athena_text_primary"
-                    android:textSize="28sp"
+                    android:layout_marginStart="8dp"
+                    android:background="@drawable/bg_badge_accent"
+                    android:paddingHorizontal="8dp"
+                    android:paddingVertical="3dp"
+                    android:text="Mejor puntaje: 0 pts"
+                    android:textColor="#60A5FA"
+                    android:textSize="11sp"
                     android:textStyle="bold" />
+            </LinearLayout>
 
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="6dp"
-                    android:orientation="horizontal">
+            <TextView
+                android:id="@+id/tvStatsSummaryFoot"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Sin datos inventados: tus indicadores crecen con cada práctica o simulacro."
+                android:textColor="@color/athena_text_secondary"
+                android:textSize="11sp" />
+        </LinearLayout>
 
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:background="@drawable/bg_badge_accent"
-                        android:paddingHorizontal="8dp"
-                        android:paddingVertical="3dp"
-                        android:text="Nivel Alto"
-                        android:textColor="#34D399"
-                        android:textSize="11sp"
-                        android:textStyle="bold" />
+        <!-- Tarjetas de Simulacros y Área más fuerte -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            android:orientation="horizontal">
 
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="8dp"
-                        android:background="@drawable/bg_badge_accent"
-                        android:paddingHorizontal="8dp"
-                        android:paddingVertical="3dp"
-                        android:text="Percentil 78%"
-                        android:textColor="#60A5FA"
-                        android:textSize="11sp"
-                        android:textStyle="bold" />
-                </LinearLayout>
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginEnd="5dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_card_dark"
+                android:orientation="vertical"
+                android:padding="12dp">
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:text="+25 puntos este mes • Excelente trabajo, vas por buen camino."
+                    android:text="SIMULACROS Y PRÁCTICAS"
+                    android:textColor="@color/athena_text_secondary"
+                    android:textSize="10sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvCompletedExamsCount"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="0"
+                    android:textColor="@color/athena_text_primary"
+                    android:textSize="20sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvPracticeSessionsCount"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="0 sesiones de práctica"
                     android:textColor="@color/athena_text_secondary"
                     android:textSize="11sp" />
             </LinearLayout>
 
-            <!-- Card 2 & 3 side by side -->
             <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal">
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginStart="5dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_card_dark"
+                android:orientation="vertical"
+                android:padding="12dp">
 
-                <!-- Card 2 -->
-                <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_height="match_parent"
-                    android:layout_marginEnd="5dp"
-                    android:layout_weight="1"
-                    android:background="@drawable/bg_card_dark"
-                    android:orientation="vertical"
-                    android:padding="12dp">
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="ÁREA DESTACADA"
+                    android:textColor="@color/athena_text_secondary"
+                    android:textSize="10sp"
+                    android:textStyle="bold" />
 
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="SIMULACROS"
-                        android:textColor="@color/athena_text_secondary"
-                        android:textSize="10sp"
-                        android:textStyle="bold" />
+                <TextView
+                    android:id="@+id/tvStrongestAreaName"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="Sin datos aún"
+                    android:textColor="@color/athena_text_primary"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
 
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="2dp"
-                        android:text="12"
-                        android:textColor="@color/athena_text_primary"
-                        android:textSize="20sp"
-                        android:textStyle="bold" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="2dp"
-                        android:text="Último hace 2 días\n+3 este mes"
-                        android:textColor="@color/athena_text_secondary"
-                        android:textSize="10sp" />
-                </LinearLayout>
-
-                <!-- Card 3 -->
-                <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_height="match_parent"
-                    android:layout_marginStart="5dp"
-                    android:layout_weight="1"
-                    android:background="@drawable/bg_card_dark"
-                    android:orientation="vertical"
-                    android:padding="12dp">
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="ÁREA FUERTE"
-                        android:textColor="@color/athena_text_secondary"
-                        android:textSize="10sp"
-                        android:textStyle="bold" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="2dp"
-                        android:text="Lectura"
-                        android:textColor="@color/athena_text_primary"
-                        android:textSize="16sp"
-                        android:textStyle="bold" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="2dp"
-                        android:text="Percentil 85%\n¡Sigue así!"
-                        android:textColor="@color/athena_text_secondary"
-                        android:textSize="10sp" />
-                </LinearLayout>
+                <TextView
+                    android:id="@+id/tvStrongestAreaSub"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="Completa 3 preguntas"
+                    android:textColor="@color/athena_text_secondary"
+                    android:textSize="11sp" />
             </LinearLayout>
         </LinearLayout>
 
-        <!-- Global Score Evolution Card -->
+        <!-- Evolución real del porcentaje de acierto -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -209,7 +228,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="6dp"
-                android:text="Evolución del Puntaje Global"
+                android:text="Evolución de Efectividad (%)"
                 android:textColor="@color/athena_text_primary"
                 android:textSize="15sp"
                 android:textStyle="bold" />
@@ -217,34 +236,22 @@
             <com.example.athena.LineChartView
                 android:id="@+id/lineChart"
                 android:layout_width="match_parent"
-                android:layout_height="150dp"
-                android:layout_marginVertical="6dp" />
+                android:layout_height="140dp"
+                android:layout_marginVertical="6dp"
+                android:visibility="gone" />
 
-            <LinearLayout
+            <TextView
+                android:id="@+id/tvChartEmptyState"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
-                android:orientation="horizontal">
-
-                <TextView
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:text="+65 puntos"
-                    android:textColor="#34D399"
-                    android:textSize="12sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Meta 340 / 400"
-                    android:textColor="@color/athena_text_secondary"
-                    android:textSize="11sp" />
-            </LinearLayout>
+                android:paddingVertical="18dp"
+                android:gravity="center"
+                android:text="Registra actividad en al menos 2 fechas o simulacros para visualizar tu curva de evolución."
+                android:textColor="@color/athena_text_secondary"
+                android:textSize="12sp" />
         </LinearLayout>
 
-        <!-- Performance by Area (%) Card -->
+        <!-- Desempeño Dinámico por las 5 Áreas ICFES -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -257,207 +264,44 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="10dp"
-                android:text="Desempeño por Áreas (%)"
+                android:text="Desempeño Real por Áreas ICFES"
                 android:textColor="@color/athena_text_primary"
                 android:textSize="15sp"
                 android:textStyle="bold" />
 
-            <!-- Area 1: Lectura -->
             <LinearLayout
+                android:id="@+id/containerStatsBySubject"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="8dp"
-                android:orientation="vertical">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal">
-
-                    <TextView
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:text="Lectura"
-                        android:textColor="@color/athena_text_primary"
-                        android:textSize="12sp" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="85%"
-                        android:textColor="@color/athena_text_secondary"
-                        android:textSize="12sp"
-                        android:textStyle="bold" />
-                </LinearLayout>
-
-                <ProgressBar
-                    style="?android:attr/progressBarStyleHorizontal"
-                    android:layout_width="match_parent"
-                    android:layout_height="5dp"
-                    android:layout_marginTop="3dp"
-                    android:max="100"
-                    android:progress="85"
-                    android:progressTint="#34D399" />
-            </LinearLayout>
-
-            <!-- Area 2: Matemáticas -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="8dp"
-                android:orientation="vertical">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal">
-
-                    <TextView
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:text="Matemáticas"
-                        android:textColor="@color/athena_text_primary"
-                        android:textSize="12sp" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="75%"
-                        android:textColor="@color/athena_text_secondary"
-                        android:textSize="12sp"
-                        android:textStyle="bold" />
-                </LinearLayout>
-
-                <ProgressBar
-                    style="?android:attr/progressBarStyleHorizontal"
-                    android:layout_width="match_parent"
-                    android:layout_height="5dp"
-                    android:layout_marginTop="3dp"
-                    android:max="100"
-                    android:progress="75"
-                    android:progressTint="#60A5FA" />
-            </LinearLayout>
-
-            <!-- Area 3: Ciencias -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="8dp"
-                android:orientation="vertical">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal">
-
-                    <TextView
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:text="Ciencias"
-                        android:textColor="@color/athena_text_primary"
-                        android:textSize="12sp" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="90%"
-                        android:textColor="@color/athena_text_secondary"
-                        android:textSize="12sp"
-                        android:textStyle="bold" />
-                </LinearLayout>
-
-                <ProgressBar
-                    style="?android:attr/progressBarStyleHorizontal"
-                    android:layout_width="match_parent"
-                    android:layout_height="5dp"
-                    android:layout_marginTop="3dp"
-                    android:max="100"
-                    android:progress="90"
-                    android:progressTint="#F6AD55" />
-            </LinearLayout>
-
-            <!-- Area 4: Sociales -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="8dp"
-                android:orientation="vertical">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal">
-
-                    <TextView
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:text="Sociales"
-                        android:textColor="@color/athena_text_primary"
-                        android:textSize="12sp" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="70%"
-                        android:textColor="@color/athena_text_secondary"
-                        android:textSize="12sp"
-                        android:textStyle="bold" />
-                </LinearLayout>
-
-                <ProgressBar
-                    style="?android:attr/progressBarStyleHorizontal"
-                    android:layout_width="match_parent"
-                    android:layout_height="5dp"
-                    android:layout_marginTop="3dp"
-                    android:max="100"
-                    android:progress="70"
-                    android:progressTint="#34D399" />
-            </LinearLayout>
-
-            <!-- Area 5: Inglés -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal">
-
-                    <TextView
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:text="Inglés"
-                        android:textColor="@color/athena_text_primary"
-                        android:textSize="12sp" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="30%"
-                        android:textColor="@color/athena_text_secondary"
-                        android:textSize="12sp"
-                        android:textStyle="bold" />
-                </LinearLayout>
-
-                <ProgressBar
-                    style="?android:attr/progressBarStyleHorizontal"
-                    android:layout_width="match_parent"
-                    android:layout_height="5dp"
-                    android:layout_marginTop="3dp"
-                    android:max="100"
-                    android:progress="30"
-                    android:progressTint="#F87171" />
-            </LinearLayout>
+                android:orientation="vertical" />
         </LinearLayout>
 
-        <!-- ATHENA Recommendation Card -->
+        <!-- Temas Fuertes y Temas Débiles Reales -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            android:background="@drawable/bg_card_dark"
+            android:orientation="vertical"
+            android:padding="14dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
+                android:text="Temas Fuertes y Oportunidades de Mejora"
+                android:textColor="@color/athena_text_primary"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <LinearLayout
+                android:id="@+id/containerTopicsMastery"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
+        </LinearLayout>
+
+        <!-- Recomendaciones Pedagógicas Reales -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -470,38 +314,38 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="4dp"
-                android:text="Recomendación ATHENA"
+                android:text="Recomendación Pedagógica ATHENA"
                 android:textColor="@color/athena_text_primary"
                 android:textSize="15sp"
                 android:textStyle="bold" />
 
             <TextView
-                android:layout_width="wrap_content"
+                android:id="@+id/tvStatsAdviceText"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="10dp"
-                android:text="Inglés es tu área con mayor oportunidad de mejora."
+                android:text="Cargando análisis..."
                 android:textColor="@color/athena_text_secondary"
                 android:textSize="12sp" />
 
             <Button
                 android:id="@+id/btnPracticarIngles"
                 android:layout_width="match_parent"
-                android:layout_height="40dp"
+                android:layout_height="42dp"
                 android:backgroundTint="@color/athena_primary"
-                android:text="Practicar Inglés"
+                android:text="Ir a Prácticas por Área ►"
                 android:textColor="@color/athena_text_primary"
-                android:textSize="12sp"
+                android:textSize="13sp"
                 android:textStyle="bold" />
         </LinearLayout>
 
-        <!-- 3 Small Cards at Bottom -->
+        <!-- 3 Indicadores Inferiores Reales -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="16dp"
             android:orientation="horizontal">
 
-            <!-- Card 1 -->
             <LinearLayout
                 android:layout_width="0dp"
                 android:layout_height="match_parent"
@@ -510,7 +354,7 @@
                 android:background="@drawable/bg_card_dark"
                 android:gravity="center"
                 android:orientation="vertical"
-                android:padding="8dp">
+                android:padding="10dp">
 
                 <TextView
                     android:layout_width="wrap_content"
@@ -520,16 +364,16 @@
                     android:textSize="10sp" />
 
                 <TextView
+                    android:id="@+id/tvStatsBottomStreak"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
-                    android:text="12 días"
+                    android:text="0 días"
                     android:textColor="@color/athena_text_primary"
-                    android:textSize="12sp"
+                    android:textSize="13sp"
                     android:textStyle="bold" />
             </LinearLayout>
 
-            <!-- Card 2 -->
             <LinearLayout
                 android:layout_width="0dp"
                 android:layout_height="match_parent"
@@ -538,26 +382,26 @@
                 android:background="@drawable/bg_card_dark"
                 android:gravity="center"
                 android:orientation="vertical"
-                android:padding="8dp">
+                android:padding="10dp">
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Mejora semanal"
+                    android:text="Tiempo estudio"
                     android:textColor="@color/athena_text_secondary"
                     android:textSize="10sp" />
 
                 <TextView
+                    android:id="@+id/tvStatsBottomTime"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
-                    android:text="+15 pts"
+                    android:text="0 min"
                     android:textColor="#34D399"
-                    android:textSize="12sp"
+                    android:textSize="13sp"
                     android:textStyle="bold" />
             </LinearLayout>
 
-            <!-- Card 3 -->
             <LinearLayout
                 android:layout_width="0dp"
                 android:layout_height="match_parent"
@@ -566,22 +410,23 @@
                 android:background="@drawable/bg_card_dark"
                 android:gravity="center"
                 android:orientation="vertical"
-                android:padding="8dp">
+                android:padding="10dp">
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Puntaje más alto"
+                    android:text="Mejor precisión"
                     android:textColor="@color/athena_text_secondary"
                     android:textSize="10sp" />
 
                 <TextView
+                    android:id="@+id/tvStatsBottomBestAcc"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
-                    android:text="340"
+                    android:text="0%"
                     android:textColor="@color/athena_text_primary"
-                    android:textSize="12sp"
+                    android:textSize="13sp"
                     android:textStyle="bold" />
             </LinearLayout>
         </LinearLayout>

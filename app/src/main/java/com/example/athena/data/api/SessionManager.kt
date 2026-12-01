@@ -16,6 +16,7 @@ class SessionManager(context: Context) {
         private const val KEY_TOKEN = "auth_token"
         private const val KEY_USER = "auth_user"
         private const val KEY_BASE_URL = "custom_base_url"
+        private const val KEY_QB_BASE_URL = "custom_qb_base_url"
 
         @Volatile
         private var INSTANCE: SessionManager? = null
@@ -32,7 +33,12 @@ class SessionManager(context: Context) {
     }
 
     fun getToken(): String? {
-        return prefs.getString(KEY_TOKEN, null)
+        val raw = prefs.getString(KEY_TOKEN, null)
+        if (raw == "demo_token_athena") {
+            clearSession()
+            return null
+        }
+        return raw
     }
 
     fun saveUser(user: UserDto) {
@@ -55,6 +61,14 @@ class SessionManager(context: Context) {
 
     fun getBaseUrl(): String? {
         return prefs.getString(KEY_BASE_URL, null)
+    }
+
+    fun saveQuestionBankBaseUrl(url: String) {
+        prefs.edit().putString(KEY_QB_BASE_URL, url).apply()
+    }
+
+    fun getQuestionBankBaseUrl(): String? {
+        return prefs.getString(KEY_QB_BASE_URL, null)
     }
 
     fun isLoggedIn(): Boolean {
