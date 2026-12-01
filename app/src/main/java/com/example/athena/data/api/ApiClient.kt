@@ -2,8 +2,10 @@ package com.example.athena.data.api
 
 import android.content.Context
 import android.content.Intent
+import android.os.Build
 import android.os.Handler
 import android.os.Looper
+import com.example.athena.BuildConfig
 import com.example.athena.LoginActivity
 import okhttp3.Interceptor
 import okhttp3.OkHttpClient
@@ -27,9 +29,56 @@ import java.util.concurrent.atomic.AtomicBoolean
  */
 object ApiClient {
 
-    const val CORE_BASE_URL = "http://10.0.2.2:8000/api/"
-    const val QUESTION_BANK_BASE_URL = "http://10.0.2.2:8001/api/v1/"
-    const val DEFAULT_BASE_URL = CORE_BASE_URL
+    const val EMULATOR_HOST = BuildConfig.EMULATOR_HOST
+    const val LAN_HOST = BuildConfig.LAN_HOST
+
+    /**
+     * Detecta de forma fiable si la aplicación corre en un emulador Android (usa 10.0.2.2)
+     * o en un dispositivo físico en red local (usa la IP LAN del servidor).
+     */
+    fun isEmulator(): Boolean {
+        val fingerprint = Build.FINGERPRINT ?: ""
+        val model = Build.MODEL ?: ""
+        val manufacturer = Build.MANUFACTURER ?: ""
+        val brand = Build.BRAND ?: ""
+        val device = Build.DEVICE ?: ""
+        val product = Build.PRODUCT ?: ""
+        val hardware = Build.HARDWARE ?: ""
+
+        return fingerprint.startsWith("generic") ||
+            fingerprint.startsWith("unknown") ||
+            model.contains("google_sdk") ||
+            model.contains("Emulator") ||
+            model.contains("Android SDK built for x86") ||
+            model.contains("sdk_gphone") ||
+            manufacturer.contains("Genymotion") ||
+            (brand.startsWith("generic") && device.startsWith("generic")) ||
+            product == "google_sdk" ||
+            product.contains("sdk_gphone") ||
+            hardware.contains("goldfish") ||
+            hardware.contains("ranchu")
+    }
+
+    fun resolveHost(runningOnEmulator: Boolean = isEmulator(), lanHost: String = LAN_HOST): String {
+        return if (runningOnEmulator) EMULATOR_HOST else lanHost.trim().ifEmpty { EMULATOR_HOST }
+    }
+
+    fun resolveCoreBaseUrl(runningOnEmulator: Boolean = isEmulator(), lanHost: String = LAN_HOST): String {
+        return "http://${resolveHost(runningOnEmulator, lanHost)}:8000/api/"
+    }
+
+    fun resolveQuestionBankBaseUrl(runningOnEmulator: Boolean = isEmulator(), lanHost: String = LAN_HOST): String {
+        return "http://${resolveHost(runningOnEmulator, lanHost)}:8001/api/v1/"
+    }
+
+    val CORE_BASE_URL: String
+        get() = resolveCoreBaseUrl()
+
+    val QUESTION_BANK_BASE_URL: String
+        get() = resolveQuestionBankBaseUrl()
+
+    val DEFAULT_BASE_URL: String
+        get() = CORE_BASE_URL
 
     private var coreRetrofit: Retrofit? = null
     private var coreApiService: AthenaApiService? = null
@@ -86,6 +135,7 @@ object ApiClient {
 
             // Gestionar rechazo o revocación de sesión activa (401) en rutas protegidas
             val isPublicAuthRoute = path.endsWith("/auth/login") ||
+                path.endsWith("/auth/firebase-login") ||
                 path.endsWith("/auth/register") ||
                 path.endsWith("/auth/forgot-password") ||
                 path.endsWith("/auth/reset-password")

@@ -14,6 +14,9 @@ interface AthenaApiService {
     @POST("auth/login")
     suspend fun login(@Body request: LoginRequest): Response<AuthResponse>
 
+    @POST("auth/firebase-login")
+    suspend fun firebaseLogin(@Body request: FirebaseLoginRequest): Response<AuthResponse>
+
     @POST("auth/register")
     suspend fun register(@Body request: RegisterRequest): Response<AuthResponse>
 

@@ -14,7 +14,10 @@ import androidx.lifecycle.lifecycleScope
 import com.example.athena.data.api.ApiClient
 import com.example.athena.data.api.ApiErrorParser
 import com.example.athena.data.api.SessionManager
+import com.example.athena.data.models.FirebaseLoginRequest
 import com.example.athena.data.models.LoginRequest
+import com.example.athena.util.FirebaseGoogleAuthHelper
+import com.example.athena.util.FirebaseGoogleAuthResult
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -143,7 +146,93 @@ class LoginActivity : AppCompatActivity() {
 
         val socialPendingMessage = getString(R.string.social_pending_msg)
         btnGoogle.setOnClickListener {
-            Toast.makeText(this, socialPendingMessage, Toast.LENGTH_SHORT).show()
+            btnGoogle.isEnabled = false
+            btnLogin.isEnabled = false
+            btnGoogle.text = getString(R.string.loading_message)
+
+            lifecycleScope.launch {
+                val googleResult = FirebaseGoogleAuthHelper.signInWithGoogleAndGetFirebaseToken(this@LoginActivity)
+                when (googleResult) {
+                    is FirebaseGoogleAuthResult.Cancelled -> {
+                        btnGoogle.isEnabled = true
+                        btnLogin.isEnabled = true
+                        btnGoogle.text = getString(R.string.continue_google)
+                        Toast.makeText(this@LoginActivity, googleResult.message, Toast.LENGTH_SHORT).show()
+                    }
+                    is FirebaseGoogleAuthResult.Error -> {
+                        btnGoogle.isEnabled = true
+                        btnLogin.isEnabled = true
+                        btnGoogle.text = getString(R.string.continue_google)
+                        Toast.makeText(this@LoginActivity, googleResult.message, Toast.LENGTH_LONG).show()
+                    }
+                    is FirebaseGoogleAuthResult.Success -> {
+                        try {
+                            val response = withContext(Dispatchers.IO) {
+                                ApiClient.getCoreService(this@LoginActivity).firebaseLogin(
+                                    FirebaseLoginRequest(
+                                        firebase_token = googleResult.firebaseIdToken,
+                                        full_name = googleResult.displayName
+                                    )
+                                )
+                            }
+
+                            if (response.isSuccessful && response.body() != null) {
+                                val authBody = response.body()!!
+                                val token = authBody.resolveToken()
+                                val user = authBody.resolveUser()
+
+                                if (token.isNullOrBlank() || user == null) {
+                                    FirebaseGoogleAuthHelper.signOut(this@LoginActivity)
+                                    btnGoogle.isEnabled = true
+                                    btnLogin.isEnabled = true
+                                    btnGoogle.text = getString(R.string.continue_google)
+                                    Toast.makeText(
+                                        this@LoginActivity,
+                                        "Respuesta de autenticación incompleta del servidor.",
+                                        Toast.LENGTH_LONG
+                                    ).show()
+                                    return@launch
+                                }
+
+                                sessionManager.saveToken(token)
+                                sessionManager.saveUser(user)
+
+                                btnGoogle.isEnabled = true
+                                btnLogin.isEnabled = true
+                                btnGoogle.text = getString(R.string.continue_google)
+                                Toast.makeText(
+                                    this@LoginActivity,
+                                    "¡Bienvenido, ${user.full_name}!",
+                                    Toast.LENGTH_SHORT
+                                ).show()
+                                val mainIntent = Intent(this@LoginActivity, MainActivity::class.java).apply {
+                                    flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+                                }
+                                startActivity(mainIntent)
+                                finish()
+                            } else {
+                                FirebaseGoogleAuthHelper.signOut(this@LoginActivity)
+                                sessionManager.clearSession()
+                                val errorMsg = ApiErrorParser.parseHttpError(
+                                    response,
+                                    "No fue posible autenticar con Google en ATHENA."
+                                )
+                                btnGoogle.isEnabled = true
+                                btnLogin.isEnabled = true
+                                btnGoogle.text = getString(R.string.continue_google)
+                                Toast.makeText(this@LoginActivity, errorMsg, Toast.LENGTH_LONG).show()
+                            }
+                        } catch (e: Exception) {
+                            FirebaseGoogleAuthHelper.signOut(this@LoginActivity)
+                            val netError = ApiErrorParser.parseThrowable(e, "Laravel Core (:8000)")
+                            btnGoogle.isEnabled = true
+                            btnLogin.isEnabled = true
+                            btnGoogle.text = getString(R.string.continue_google)
+                            Toast.makeText(this@LoginActivity, netError, Toast.LENGTH_LONG).show()
+                        }
+                    }
+                }
+            }
         }
         btnFacebook.setOnClickListener {
             Toast.makeText(this, socialPendingMessage, Toast.LENGTH_SHORT).show()

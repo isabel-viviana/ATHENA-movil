@@ -22,6 +22,7 @@ import com.example.athena.data.models.AchievementItemDto
 import com.example.athena.data.models.QbChangePasswordRequest
 import com.example.athena.data.models.StudentProfileDto
 import com.example.athena.data.models.UpdateProfileRequest
+import com.example.athena.util.FirebaseGoogleAuthHelper
 import com.google.android.material.textfield.TextInputEditText
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
@@ -496,6 +497,7 @@ class FragmentPerfil : Fragment() {
                         ApiClient.getCoreService(requireContext()).logout()
                     } catch (_: Exception) {
                     }
+                    FirebaseGoogleAuthHelper.signOut(requireContext())
                     sessionManager.clearSession()
                     ApiClient.reset()
                     withContext(Dispatchers.Main) {

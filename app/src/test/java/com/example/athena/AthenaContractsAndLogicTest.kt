@@ -221,4 +221,55 @@ class AthenaContractsAndLogicTest {
         )
         assertEquals(1200, attemptWithoutExpires.resolveRemainingSeconds(fakeNowMs))
     }
+
+    @Test
+    fun `FirebaseLoginRequest and AuthResponse match Laravel Core firebase-login contract`() {
+        val req = FirebaseLoginRequest(
+            firebase_token = "eyJhbGciOiJSUzI1NiIsImtpZCI6InRlc3QifQ.payload.sig",
+            full_name = "QA Prueba Editada"
+        )
+        val reqJson = gson.toJson(req)
+        assertTrue(reqJson.contains("\"firebase_token\":\"eyJhbGciOiJSUzI1NiIsImtpZCI6InRlc3QifQ.payload.sig\""))
+        assertTrue(reqJson.contains("\"full_name\":\"QA Prueba Editada\""))
+
+        val rawResponse = """
+            {
+              "user": {
+                "id": 18,
+                "full_name": "QA Prueba Editada",
+                "email": "qa.e2e.movil.test@athena.local",
+                "role": "student",
+                "status": "active",
+                "streak_days": 1
+              },
+              "token": "42|sanctumPlainTextTokenExample",
+              "access_token": "42|sanctumPlainTextTokenExample",
+              "token_type": "Bearer"
+            }
+        """.trimIndent()
+        val parsed = gson.fromJson(rawResponse, AuthResponse::class.java)
+        assertEquals(18, parsed.resolveUser()?.id)
+        assertEquals("qa.e2e.movil.test@athena.local", parsed.resolveUser()?.email)
+        assertEquals("42|sanctumPlainTextTokenExample", parsed.resolveToken())
+    }
+
+    @Test
+    fun `ApiClient resolves emulator host and physical LAN host cleanly`() {
+        assertEquals(
+            "http://10.0.2.2:8000/api/",
+            com.example.athena.data.api.ApiClient.resolveCoreBaseUrl(runningOnEmulator = true, lanHost = "10.183.37.233")
+        )
+        assertEquals(
+            "http://10.0.2.2:8001/api/v1/",
+            com.example.athena.data.api.ApiClient.resolveQuestionBankBaseUrl(runningOnEmulator = true, lanHost = "10.183.37.233")
+        )
+        assertEquals(
+            "http://10.183.37.233:8000/api/",
+            com.example.athena.data.api.ApiClient.resolveCoreBaseUrl(runningOnEmulator = false, lanHost = "10.183.37.233")
+        )
+        assertEquals(
+            "http://10.183.37.233:8001/api/v1/",
+            com.example.athena.data.api.ApiClient.resolveQuestionBankBaseUrl(runningOnEmulator = false, lanHost = "10.183.37.233")
+        )
+    }
 }

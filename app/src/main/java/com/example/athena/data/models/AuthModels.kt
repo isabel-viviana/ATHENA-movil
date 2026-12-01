@@ -8,6 +8,15 @@ data class LoginRequest(
 )
 
 /**
+ * Solicitud para POST /api/auth/firebase-login en Laravel Core (AuthController.php líneas 178-181):
+ * Intercambia un Firebase ID Token del proyecto athena-595d2 por un token Sanctum sin duplicar usuarios.
+ */
+data class FirebaseLoginRequest(
+    val firebase_token: String,
+    val full_name: String? = null
+)
+
+/**
  * Solicitud para POST /api/auth/register en Laravel Core (AuthController.php líneas 127-131):
  * Requiere full_name, email, password (min 8) y password_confirmation.
  */
